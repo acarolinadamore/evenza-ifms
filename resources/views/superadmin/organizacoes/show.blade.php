@@ -17,7 +17,7 @@
         </div>
         <div class="flex gap-3">
             <a href="{{ route('superadmin.organizacoes.edit', $organizacao->id) }}"
-               class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg inline-flex items-center">
+               class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-lg inline-flex items-center">
                 <i class="fas fa-edit mr-2"></i> Editar
             </a>
         </div>
