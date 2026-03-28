@@ -28,7 +28,7 @@
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Tipo *</label>
-                    <select name="tipo" required class="w-full pl-4 pr-12 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <select name="tipo" required class="w-full pl-4 pr-16 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="empresa">Empresa</option>
                         <option value="instituicao_ensino">Instituição de Ensino</option>
                         <option value="ong">ONG</option>
@@ -46,7 +46,7 @@
 
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Plano *</label>
-                    <select name="status" required class="w-full pl-4 pr-12 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                    <select name="status" required class="w-full pl-4 pr-16 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="ativo">Evenza Pro - R$ 49/mês</option>
                         <option value="inativo">Sem Plano (Inativo)</option>
                     </select>
@@ -126,7 +126,7 @@
                 Cancelar
             </a>
             <button type="submit"
-                    class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-6 py-2 rounded-lg">
+                    class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg">
                 Criar Organização
             </button>
         </div>
