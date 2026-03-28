@@ -20,7 +20,8 @@ class Evento extends Model
         'custo_por_pessoa',
         'whatsapp_oficial',
         'observacoes',
-        'landing_page_ativa'
+        'landing_page_ativa',
+        'organizacao_id'
     ];
 
     protected $casts = [
@@ -61,5 +62,10 @@ class Evento extends Model
     public function users()
     {
         return $this->belongsToMany(User::class, 'evento_user');
+    }
+
+    public function organizacao()
+    {
+        return $this->belongsTo(Organizacao::class, 'organizacao_id');
     }
 }

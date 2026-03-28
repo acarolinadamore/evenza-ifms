@@ -15,6 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'organizacao_id',
     ];
 
     protected $hidden = [
@@ -35,8 +36,18 @@ class User extends Authenticatable
         return $this->belongsToMany(Evento::class, 'evento_user');
     }
 
+    public function organizacao()
+    {
+        return $this->belongsTo(Organizacao::class, 'organizacao_id');
+    }
+
     public function isAdmin()
     {
         return $this->role === 'administrador';
+    }
+
+    public function isSuperAdmin()
+    {
+        return $this->role === 'superadmin';
     }
 }
