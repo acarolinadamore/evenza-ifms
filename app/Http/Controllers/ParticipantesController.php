@@ -122,26 +122,43 @@ class ParticipantesController extends Controller
             ->map(function($p) {
                 return [
                     'email' => $p->email,
-                    'telefone' => $p->telefone
+                    'telefone' => $p->telefone,
+                    'nome' => $p->nome
                 ];
             });
 
-        // Buscar todos os participantes da organização
-        $participantes = Participante::select('id', 'nome', 'email', 'telefone')
-            ->whereIn('evento_id', $eventosIds)
+        // Buscar todos os participantes da organização (incluindo sem evento_id)
+        $participantes = Participante::select('id', 'nome', 'email', 'telefone', 'evento_id')
+            ->where(function($query) use ($eventosIds) {
+                $query->whereIn('evento_id', $eventosIds)
+                      ->orWhereNull('evento_id');
+            })
             ->orderBy('nome')
             ->get()
             ->unique(function ($item) {
                 // Agrupar por nome + email + telefone para evitar duplicatas exatas
                 return $item->nome . '|' . ($item->email ?: '') . '|' . ($item->telefone ?: '');
             })
-            ->filter(function($participante) use ($jaInscritos) {
-                // Excluir participantes que já estão no evento (por email ou telefone)
+            ->filter(function($participante) use ($jaInscritos, $eventoId) {
+                // Excluir participantes que já estão neste evento específico
+                if ($participante->evento_id == $eventoId) {
+                    return false;
+                }
+
+                // Excluir participantes que têm mesmo email, telefone ou nome dos já inscritos
                 foreach ($jaInscritos as $inscrito) {
+                    // Se tiver email igual
                     if ($participante->email && $inscrito['email'] && $participante->email === $inscrito['email']) {
                         return false;
                     }
+                    // Se tiver telefone igual
                     if ($participante->telefone && $inscrito['telefone'] && $participante->telefone === $inscrito['telefone']) {
+                        return false;
+                    }
+                    // Se tiver nome igual E não tiver email nem telefone (ambos)
+                    if ($participante->nome === $inscrito['nome'] &&
+                        !$participante->email && !$inscrito['email'] &&
+                        !$participante->telefone && !$inscrito['telefone']) {
                         return false;
                     }
                 }
