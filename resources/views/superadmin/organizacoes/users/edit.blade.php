@@ -53,7 +53,7 @@
 
                 <div class="md:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Função *</label>
-                    <select name="role" required class="w-full pl-4 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                    <select name="role" required class="w-full pl-4 pr-10 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                         <option value="administrador" {{ old('role', $user->role) === 'administrador' ? 'selected' : '' }}>Administrador</option>
                         <option value="organizador" {{ old('role', $user->role) === 'organizador' ? 'selected' : '' }}>Organizador</option>
                     </select>
