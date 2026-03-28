@@ -219,7 +219,6 @@ class ParticipantesController extends Controller
                     $novoParticipante->telefone = $participanteOriginal->telefone;
                     $novoParticipante->is_whatsapp = $participanteOriginal->is_whatsapp;
                     $novoParticipante->data_nascimento = $participanteOriginal->data_nascimento;
-                    $novoParticipante->idade = $participanteOriginal->idade;
                     $novoParticipante->sexo = $participanteOriginal->sexo;
                     $novoParticipante->observacoes = $participanteOriginal->observacoes;
                     $novoParticipante->evento_id = $eventoId;
