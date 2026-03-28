@@ -14,7 +14,7 @@
     </div>
 
     <div class="bg-white rounded-lg shadow p-8">
-        <x-participantes.form action="/participantes/salvar" submit="Cadastrar Participante" :eventos="$eventos"/>
+        <x-participantes.form action="/participantes/salvar" submit="Cadastrar Participante" :eventos="$eventos" :eventoId="$eventoId"/>
     </div>
 </div>
 @endsection
