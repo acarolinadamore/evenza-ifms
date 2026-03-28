@@ -39,10 +39,6 @@
             </div>
 
             <div class="flex gap-2">
-                <a href="{{ route('eventos.landing-page.edit', $evento) }}"
-                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
-                    <i class="fas fa-desktop mr-2"></i>Landing Page
-                </a>
                 <a href="/eventos/editar/{{ $evento->id }}"
                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-yellow-500 rounded-md hover:bg-yellow-600 focus:ring-2 focus:ring-offset-2 focus:ring-yellow-600 focus:shadow-outline focus:outline-none">
                     <i class="fas fa-edit mr-2"></i>Editar Evento
@@ -327,51 +323,66 @@
             <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">{{ $evento->observacoes }}</p>
         </div>
         @endif
+    </div>
 
-        <!-- Card Link Landing Page -->
-        @if($evento->slug && $evento->landing_page_ativa)
-        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg shadow-sm border border-blue-200 p-6 mb-8">
-            <div class="flex items-center mb-4">
-                <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
-                    <i class="fas fa-link text-white text-xl"></i>
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold text-gray-800">Link da Landing Page</h3>
-                    <p class="text-sm text-gray-600">Compartilhe este link para divulgar seu evento</p>
-                </div>
+    <!-- Landing Page -->
+    <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+        <div class="p-6 border-b flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-gray-800">Landing Page</h2>
+                @if($evento->landing_page_ativa)
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                        Ativa
+                    </span>
+                @else
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                        <span class="w-2 h-2 bg-gray-400 rounded-full mr-2"></span>
+                        Inativa
+                    </span>
+                @endif
             </div>
-            <div class="flex gap-2">
-                <input type="text"
-                       value="{{ url('/' . $evento->slug) }}"
-                       readonly
-                       class="flex-1 px-4 py-3 text-sm bg-white border rounded-lg border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
-                       id="linkPublico">
-                <button onclick="copiarLink()"
-                        class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-700 focus:shadow-outline focus:outline-none">
-                    <i class="fas fa-copy mr-2"></i>Copiar
-                </button>
-                <a href="/{{ $evento->slug }}"
-                   target="_blank"
-                   class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-lg bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-700 focus:shadow-outline focus:outline-none">
-                    <i class="fas fa-external-link-alt mr-2"></i>Abrir
-                </a>
-            </div>
+            <a href="{{ route('eventos.landing-page.edit', $evento) }}"
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+                <i class="fas fa-desktop mr-2"></i>Configurar Landing Page
+            </a>
         </div>
-        @elseif($evento->slug && !$evento->landing_page_ativa)
-        <div class="bg-yellow-50 rounded-lg shadow-sm border border-yellow-200 p-6 mb-8">
-            <div class="flex items-center">
-                <div class="w-12 h-12 bg-yellow-600 rounded-lg flex items-center justify-center mr-4">
-                    <i class="fas fa-exclamation-triangle text-white text-xl"></i>
-                </div>
-                <div>
-                    <h3 class="text-xl font-bold text-gray-800">Landing Page Inativa</h3>
-                    <p class="text-sm text-gray-600 mt-1">Ative a landing page para compartilhar o link do evento</p>
-                    <a href="{{ route('eventos.landing-page.edit', $evento) }}"
-                       class="inline-flex items-center mt-3 text-sm font-medium text-yellow-700 hover:text-yellow-800">
-                        <i class="fas fa-cog mr-2"></i>Configurar Landing Page
+
+        @if($evento->slug && $evento->landing_page_ativa)
+        <div class="p-6">
+            <div class="mb-4">
+                <label class="text-sm font-medium text-gray-700 mb-2 block">Link Público do Evento</label>
+                <div class="flex gap-2">
+                    <input type="text"
+                           value="{{ url('/' . $evento->slug) }}"
+                           readonly
+                           class="flex-1 px-4 py-3 text-sm bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono"
+                           id="linkPublico">
+                    <button onclick="copiarLink()"
+                            class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-lg bg-blue-600 hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 focus:shadow-outline focus:outline-none">
+                        <i class="fas fa-copy mr-2"></i>Copiar
+                    </button>
+                    <a href="/{{ $evento->slug }}"
+                       target="_blank"
+                       class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-lg bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
+                        <i class="fas fa-external-link-alt mr-2"></i>Abrir
                     </a>
                 </div>
             </div>
+            <p class="text-sm text-gray-600">
+                <i class="fas fa-info-circle mr-1"></i>
+                Compartilhe este link para divulgar seu evento e receber inscrições online
+            </p>
+        </div>
+        @else
+        <div class="p-12 text-center text-gray-500">
+            <i class="fas fa-globe text-6xl mb-4 text-gray-300"></i>
+            <p class="text-lg mb-2">Landing Page não configurada ou inativa</p>
+            <p class="text-sm text-gray-600 mb-4">Configure e ative a landing page para compartilhar o link do evento e receber inscrições online</p>
+            <a href="{{ route('eventos.landing-page.edit', $evento) }}"
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+                <i class="fas fa-cog mr-2"></i>Configurar Landing Page
+            </a>
         </div>
         @endif
     </div>
