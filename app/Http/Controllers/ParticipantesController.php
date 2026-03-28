@@ -187,17 +187,29 @@ class ParticipantesController extends Controller
             $participanteOriginal = Participante::find($participanteId);
 
             if ($participanteOriginal) {
-                // Verifica se já existe um participante com mesmo email/telefone neste evento
-                $exists = Participante::where('evento_id', $eventoId)
-                    ->where(function($query) use ($participanteOriginal) {
-                        if ($participanteOriginal->email) {
-                            $query->where('email', $participanteOriginal->email);
-                        }
-                        if ($participanteOriginal->telefone) {
-                            $query->orWhere('telefone', $participanteOriginal->telefone);
-                        }
-                    })
-                    ->exists();
+                // Verifica se já existe um participante com mesmo email/telefone/nome neste evento
+                $exists = false;
+
+                if ($participanteOriginal->email || $participanteOriginal->telefone) {
+                    // Se tem email ou telefone, verifica por eles
+                    $exists = Participante::where('evento_id', $eventoId)
+                        ->where(function($query) use ($participanteOriginal) {
+                            if ($participanteOriginal->email) {
+                                $query->where('email', $participanteOriginal->email);
+                            }
+                            if ($participanteOriginal->telefone) {
+                                $query->orWhere('telefone', $participanteOriginal->telefone);
+                            }
+                        })
+                        ->exists();
+                } else {
+                    // Se não tem email nem telefone, verifica apenas por nome
+                    $exists = Participante::where('evento_id', $eventoId)
+                        ->where('nome', $participanteOriginal->nome)
+                        ->whereNull('email')
+                        ->whereNull('telefone')
+                        ->exists();
+                }
 
                 if (!$exists) {
                     // Cria uma nova inscrição com os dados do participante
