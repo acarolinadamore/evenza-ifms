@@ -71,13 +71,30 @@ class EventoBlocoController extends Controller
             'conteudo' => 'nullable|array'
         ]);
 
-        $conteudoProcessado = $this->processarConteudo($request, $bloco);
-
-        // Debug temporário
+        // Debug temporário - ANTES de processar
         if ($request->input('tipo') === 'hero') {
             \Log::info('=== DEBUG HERO BLOCO ===');
             \Log::info('Has imagem: ' . ($request->hasFile('conteudo.imagem') ? 'SIM' : 'NÃO'));
             \Log::info('Has imagem_fundo: ' . ($request->hasFile('conteudo.imagem_fundo') ? 'SIM' : 'NÃO'));
+            \Log::info('All files: ' . json_encode(array_keys($request->allFiles())));
+            \Log::info('Request conteudo: ' . json_encode($request->input('conteudo')));
+
+            // Verificar arquivo específico
+            $files = $request->file('conteudo');
+            if ($files) {
+                \Log::info('Files in conteudo array:');
+                foreach ($files as $key => $file) {
+                    if ($file) {
+                        \Log::info("  - {$key}: " . $file->getClientOriginalName() . " (" . $file->getSize() . " bytes)");
+                    }
+                }
+            }
+        }
+
+        $conteudoProcessado = $this->processarConteudo($request, $bloco);
+
+        // Debug temporário - DEPOIS de processar
+        if ($request->input('tipo') === 'hero') {
             \Log::info('Conteúdo processado: ' . json_encode($conteudoProcessado));
             \Log::info('====================');
         }
@@ -167,14 +184,16 @@ class EventoBlocoController extends Controller
             }
         }
 
-        // Upload de imagem/logo do hero
-        if ($tipo === 'hero' && $request->hasFile('conteudo.imagem')) {
+        // Upload de imagem/logo do hero - acessar via array
+        $conteudoFiles = $request->file('conteudo');
+
+        if ($tipo === 'hero' && $conteudoFiles && isset($conteudoFiles['imagem']) && $conteudoFiles['imagem']->isValid()) {
             // Remove imagem antiga se existir
             if ($bloco && isset($bloco->conteudo['imagem'])) {
                 Storage::disk('public')->delete($bloco->conteudo['imagem']);
             }
 
-            $conteudo['imagem'] = $request->file('conteudo.imagem')->store('eventos/hero', 'public');
+            $conteudo['imagem'] = $conteudoFiles['imagem']->store('eventos/hero', 'public');
 
             // Inicializa posição padrão se não existir
             if (!isset($conteudo['imagem_posicao'])) {
@@ -182,14 +201,14 @@ class EventoBlocoController extends Controller
             }
         }
 
-        // Upload de imagem de fundo do hero
-        if ($tipo === 'hero' && $request->hasFile('conteudo.imagem_fundo')) {
+        // Upload de imagem de fundo do hero - acessar via array
+        if ($tipo === 'hero' && $conteudoFiles && isset($conteudoFiles['imagem_fundo']) && $conteudoFiles['imagem_fundo']->isValid()) {
             // Remove imagem antiga se existir
             if ($bloco && isset($bloco->conteudo['imagem_fundo'])) {
                 Storage::disk('public')->delete($bloco->conteudo['imagem_fundo']);
             }
 
-            $conteudo['imagem_fundo'] = $request->file('conteudo.imagem_fundo')->store('eventos/hero', 'public');
+            $conteudo['imagem_fundo'] = $conteudoFiles['imagem_fundo']->store('eventos/hero', 'public');
         }
 
         // Upload de imagens do banner
