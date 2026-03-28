@@ -40,8 +40,8 @@
 
             <div class="flex gap-2">
                 <a href="{{ route('eventos.landing-page.edit', $evento) }}"
-                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 focus:shadow-outline focus:outline-none">
-                    Landing Page
+                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+                    <i class="fas fa-desktop mr-2"></i>Landing Page
                 </a>
                 <a href="/eventos/editar/{{ $evento->id }}"
                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-yellow-500 rounded-md hover:bg-yellow-600 focus:ring-2 focus:ring-offset-2 focus:ring-yellow-600 focus:shadow-outline focus:outline-none">
@@ -53,11 +53,11 @@
         <!-- Cards de Informações -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 mb-8">
             <!-- Card Data -->
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Data</h3>
-                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                        <i class="fas fa-calendar-alt text-white text-lg"></i>
+                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-[#AD8741] text-xl"></i>
                     </div>
                 </div>
                 @if($evento->data_evento)
@@ -97,11 +97,11 @@
 
             <!-- Card Hora -->
             @if($evento->hora_evento)
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Hora</h3>
-                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                        <i class="fas fa-clock text-white text-lg"></i>
+                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-clock text-[#AD8741] text-xl"></i>
                     </div>
                 </div>
                 <div class="text-base font-normal text-gray-900">
@@ -111,11 +111,11 @@
             @endif
 
             <!-- Card Local -->
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Local</h3>
-                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                        <i class="fas fa-map-marker-alt text-white text-lg"></i>
+                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-[#AD8741] text-xl"></i>
                     </div>
                 </div>
                 @if($evento->local)
@@ -139,11 +139,11 @@
             </div>
 
             <!-- Card Participantes -->
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Participantes</h3>
-                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                        <i class="fas fa-users text-white text-lg"></i>
+                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-users text-[#AD8741] text-xl"></i>
                     </div>
                 </div>
                 @if($evento->capacidade)
@@ -181,7 +181,7 @@
                 $custoTotal = $evento->custo_por_pessoa ? $evento->custo_por_pessoa * $totalInscritos : 0;
                 $saldoEstimado = $receitaTotal - $custoTotal;
             @endphp
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow relative">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow relative">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Valores</h3>
                     <div class="flex items-center gap-2">
@@ -190,8 +190,8 @@
                             <i class="fas fa-calculator text-lg"></i>
                         </button>
                         @endif
-                        <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                            <i class="fas fa-dollar-sign text-white text-lg"></i>
+                        <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-[#AD8741] text-xl"></i>
                         </div>
                     </div>
                 </div>
@@ -302,11 +302,11 @@
                 if($evento->valor_ingresso || $evento->custo_por_pessoa) $colunasOcupadas++;
                 $colunasDescricao = 6 - $colunasOcupadas;
             @endphp
-            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow col-span-1 md:col-span-2 lg:col-span-{{ $colunasDescricao }}">
+            <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow col-span-1 md:col-span-2 lg:col-span-{{ $colunasDescricao }}">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Descrição</h3>
-                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
-                        <i class="fas fa-align-left text-white text-lg"></i>
+                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                        <i class="fas fa-align-left text-[#AD8741] text-xl"></i>
                     </div>
                 </div>
                 <p class="text-sm text-gray-700 leading-snug line-clamp-2" title="{{ $evento->descricao ?: 'Sem descrição' }}">
@@ -381,7 +381,7 @@
         <div class="p-6 border-b flex justify-between items-center">
             <h2 class="text-2xl font-bold text-gray-800">Participantes Inscritos</h2>
             <a href="/participantes/novo?evento_id={{ $evento->id }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-700 focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Participante
             </a>
         </div>
@@ -511,7 +511,7 @@
             <i class="fas fa-users text-6xl mb-4 text-gray-300"></i>
             <p class="text-lg">Nenhum participante inscrito ainda.</p>
             <a href="/participantes/novo?evento_id={{ $evento->id }}"
-               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-700 focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Primeiro Participante
             </a>
         </div>
@@ -523,7 +523,7 @@
         <div class="p-6 border-b flex justify-between items-center">
             <h2 class="text-2xl font-bold text-gray-800">Organizadores do Evento</h2>
             <a href="{{ route('eventos.organizadores.index', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-purple-600 hover:bg-purple-700 focus:ring-2 focus:ring-offset-2 focus:ring-purple-700 focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Organizador
             </a>
         </div>
@@ -606,7 +606,7 @@
             <i class="fas fa-users-cog text-6xl mb-4 text-gray-300"></i>
             <p class="text-sm text-gray-500">Nenhum organizador cadastrado ainda.</p>
             <a href="{{ route('eventos.organizadores.index', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-purple-600 hover:bg-purple-700 focus:ring-2 focus:ring-offset-2 focus:ring-purple-700 focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Primeiro Organizador
             </a>
         </div>
