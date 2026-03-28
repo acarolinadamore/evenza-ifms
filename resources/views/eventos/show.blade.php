@@ -374,7 +374,6 @@
                 </div>
             </div>
             <p class="text-sm text-gray-600">
-                <i class="fas fa-info-circle mr-1"></i>
                 Compartilhe este link para divulgar seu evento e receber inscrições online
             </p>
         </div>
@@ -401,7 +400,7 @@
             <div class="overflow-x-auto">
                 <div class="inline-block min-w-full">
                     <div class="overflow-hidden">
-                        <table class="min-w-full divide-y divide-neutral-200" style="table-layout: fixed;">
+                        <table class="min-w-full" style="table-layout: fixed;">
                             <thead class="bg-neutral-50">
                                 <tr class="text-neutral-500">
                                     <th class="px-5 py-3 text-xs font-medium text-left uppercase cursor-pointer hover:bg-neutral-100" style="width: 20%;" onclick="sortTableEvento(0)">
@@ -431,9 +430,9 @@
                                     <th class="px-2 py-3">
                                         <div class="flex gap-1">
                                             <input type="number" id="searchIdadeMinEvento" placeholder="Min" min="0" max="150"
-                                                   class="w-1/2 px-1 py-1 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                                   class="w-1/2 px-1 py-2 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                                             <input type="number" id="searchIdadeMaxEvento" placeholder="Max" min="0" max="150"
-                                                   class="w-1/2 px-1 py-1 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                                   class="w-1/2 px-1 py-2 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                                         </div>
                                     </th>
                                     <th class="px-2 py-3">
@@ -453,7 +452,7 @@
                                     <th class="px-3 py-3"></th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-neutral-200" id="participantesEventoTableBody">
+                            <tbody id="participantesEventoTableBody">
                                 <tr id="noResultsRowEvento" style="display: none;">
                                     <td colspan="6" class="px-5 py-8 text-center text-gray-400 text-sm">
                                         Nenhum resultado encontrado
@@ -539,7 +538,7 @@
             <div class="overflow-x-auto">
                 <div class="inline-block min-w-full">
                     <div class="overflow-hidden">
-                        <table class="min-w-full divide-y divide-neutral-200" style="table-layout: fixed;" id="organizadoresTable">
+                        <table class="min-w-full" style="table-layout: fixed;" id="organizadoresTable">
                             <thead class="bg-neutral-50">
                                 <tr class="text-neutral-500">
                                     <th class="px-5 py-3 text-xs font-medium text-left uppercase" style="width: 25%;">Nome</th>
@@ -570,7 +569,7 @@
                                     <th class="px-2 py-3"></th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-neutral-200">
+                            <tbody>
                                 @foreach ($evento->organizadores as $organizador)
                                 <tr class="text-neutral-800 hover:bg-neutral-50">
                                     <td class="px-5 py-4 text-sm font-medium whitespace-nowrap">{{ $organizador->nome }}</td>
@@ -841,31 +840,22 @@ document.addEventListener('DOMContentLoaded', function() {
 
             <form action="{{ route('eventos.relatorio.gerar', $evento) }}" method="POST" target="_blank">
                 @csrf
-                <div class="mt-4 space-y-3">
-                    <p class="text-sm text-gray-600 mb-4">Selecione as seções que deseja incluir no relatório:</p>
+                <div class="mt-4 space-y-1">
+                    <p class="text-sm text-gray-600 mb-3">Selecione as seções que deseja incluir no relatório:</p>
 
-                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        <input type="checkbox" name="secoes[]" value="informacoes" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                        <div class="ml-3">
-                            <span class="text-sm font-medium text-gray-900">Informações do Evento</span>
-                            <p class="text-xs text-gray-500">Dados básicos, data, horário, local, etc.</p>
-                        </div>
+                    <label class="flex items-center cursor-pointer p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="informacoes" checked class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-3 text-sm font-medium text-gray-900">Informações do Evento</span>
                     </label>
 
-                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        <input type="checkbox" name="secoes[]" value="participantes" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                        <div class="ml-3">
-                            <span class="text-sm font-medium text-gray-900">Participantes Inscritos</span>
-                            <p class="text-xs text-gray-500">Lista de participantes com informações de contato</p>
-                        </div>
+                    <label class="flex items-center cursor-pointer p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="participantes" checked class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-3 text-sm font-medium text-gray-900">Participantes Inscritos</span>
                     </label>
 
-                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
-                        <input type="checkbox" name="secoes[]" value="organizadores" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
-                        <div class="ml-3">
-                            <span class="text-sm font-medium text-gray-900">Organizadores do Evento</span>
-                            <p class="text-xs text-gray-500">Equipe responsável pela organização</p>
-                        </div>
+                    <label class="flex items-center cursor-pointer p-2 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="organizadores" checked class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-3 text-sm font-medium text-gray-900">Organizadores do Evento</span>
                     </label>
                 </div>
 

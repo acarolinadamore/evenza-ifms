@@ -15,7 +15,7 @@
         <div class="overflow-x-auto">
             <div class="inline-block min-w-full">
                 <div class="overflow-hidden border rounded-lg">
-                    <table class="min-w-full divide-y divide-neutral-200" style="table-layout: fixed;">
+                    <table class="min-w-full" style="table-layout: fixed;">
                         <thead class="bg-neutral-50">
                             <tr class="text-neutral-500">
                                 <th class="px-5 py-3 text-xs font-medium text-left uppercase cursor-pointer hover:bg-neutral-100" style="width: 20%;" onclick="sortTableParticipantes(0)">
@@ -43,9 +43,9 @@
                                 <th class="px-2 py-3">
                                     <div class="flex gap-1">
                                         <input type="number" id="searchIdadeMin" placeholder="Min" min="0" max="150"
-                                               class="w-1/2 px-1 py-1 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                               class="w-1/2 px-1 py-2 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                                         <input type="number" id="searchIdadeMax" placeholder="Max" min="0" max="150"
-                                               class="w-1/2 px-1 py-1 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                                               class="w-1/2 px-1 py-2 text-xs font-normal bg-gray-50 border-0 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                                     </div>
                                 </th>
                                 <th class="px-2 py-3">
@@ -65,7 +65,7 @@
                                 <th class="px-2 py-3"></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-neutral-200" id="participantesTableBody">
+                        <tbody id="participantesTableBody">
                             <tr id="noResultsRow" style="display: none;">
                                 <td colspan="6" class="px-5 py-8 text-center text-gray-400 text-sm">
                                     Nenhum resultado encontrado

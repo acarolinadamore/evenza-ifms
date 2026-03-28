@@ -15,7 +15,7 @@
         <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
             <div class="inline-block min-w-full py-2 align-middle">
                 <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
-                    <table class="min-w-full divide-y divide-neutral-200" style="table-layout: auto;">
+                    <table class="min-w-full" style="table-layout: auto;">
                         <thead class="bg-neutral-50">
                             <tr class="text-neutral-500">
                                 <th class="px-5 py-3 text-xs font-medium text-left uppercase cursor-pointer hover:bg-neutral-100" style="width: 20%;" onclick="sortTable(0)">
@@ -65,7 +65,7 @@
                                 <th class="px-2 py-3 sticky right-0 bg-white z-20" style="box-shadow: -4px 0 6px -1px rgba(0, 0, 0, 0.1);"></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-neutral-200" id="eventosTableBody">
+                        <tbody id="eventosTableBody">
                             <tr id="noResultsRow" style="display: none;">
                                 <td colspan="6" class="px-5 py-8 text-center text-gray-400 text-sm">
                                     Nenhum resultado encontrado

@@ -29,6 +29,96 @@
             }
         }
     </script>
+    <style>
+        /* Melhorias de contraste e estilo para tabelas */
+        table {
+            border-collapse: collapse;
+            border: 1px solid #d1d5db;
+        }
+
+        table thead {
+            background-color: #f9fafb;
+            border-bottom: 2px solid #d1d5db;
+        }
+
+        table thead th {
+            color: #111827;
+            font-weight: 600;
+            padding: 6px 12px;
+            text-align: left;
+        }
+
+        table tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+
+        table tbody td {
+            color: #374151;
+            padding: 6px 12px;
+        }
+
+        /* Melhorar padding dos selects para não cortar as setas */
+        select {
+            padding-right: 2.5rem !important;
+        }
+
+        /* Remover outline duplo em inputs ativos */
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none !important;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+        }
+
+        /* Remover borda dupla externa nos botões */
+        button:focus {
+            outline: none !important;
+        }
+
+        button:focus-visible {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        /* Melhorar contraste dos campos de formulário */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="time"],
+        textarea,
+        select {
+            border: 1px solid #d1d5db;
+            background-color: #ffffff;
+            color: #111827;
+        }
+
+        input[type="text"]:disabled,
+        input[type="email"]:disabled,
+        input[type="password"]:disabled,
+        input[type="number"]:disabled,
+        input[type="tel"]:disabled,
+        input[type="date"]:disabled,
+        input[type="time"]:disabled,
+        textarea:disabled,
+        select:disabled {
+            background-color: #f3f4f6;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        /* Labels mais escuros para melhor legibilidade */
+        label {
+            color: #374151;
+            font-weight: 500;
+        }
+    </style>
 </head>
 <body class="bg-gray-50">
     <x-menu />
