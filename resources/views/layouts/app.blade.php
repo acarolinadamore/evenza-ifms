@@ -97,10 +97,22 @@
         @yield('conteudo')
     </main>
 
+    <script src="https://unpkg.com/imask"></script>
     <script>
+        // Menu mobile toggle
         document.getElementById('menu-mobile')?.addEventListener('click', function() {
             const menuConteudo = document.getElementById('menu-mobile-conteudo');
             menuConteudo.classList.toggle('hidden');
+        });
+
+        // Máscaras de telefone
+        document.addEventListener('DOMContentLoaded', function() {
+            const telefoneInputs = document.querySelectorAll('input[name="telefone"]');
+            telefoneInputs.forEach(input => {
+                IMask(input, {
+                    mask: '(00) 00000-0000'
+                });
+            });
         });
     </script>
 </body>
