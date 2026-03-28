@@ -376,13 +376,8 @@
         </div>
         @else
         <div class="p-12 text-center text-gray-500">
-            <i class="fas fa-globe text-6xl mb-4 text-gray-300"></i>
-            <p class="text-lg mb-2">Landing Page não configurada ou inativa</p>
-            <p class="text-sm text-gray-600 mb-4">Configure e ative a landing page para compartilhar o link do evento e receber inscrições online</p>
-            <a href="{{ route('eventos.landing-page.edit', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
-                <i class="fas fa-cog mr-2"></i>Configurar Landing Page
-            </a>
+            <i class="fas fa-globe text-4xl mb-3 text-gray-300"></i>
+            <p class="text-sm">Landing Page não configurada ou inativa</p>
         </div>
         @endif
     </div>
@@ -519,8 +514,8 @@
         </div>
         @else
         <div class="p-12 text-center text-gray-500">
-            <i class="fas fa-users text-6xl mb-4 text-gray-300"></i>
-            <p class="text-lg">Nenhum participante inscrito ainda.</p>
+            <i class="fas fa-users text-4xl mb-3 text-gray-300"></i>
+            <p class="text-sm">Nenhum participante inscrito ainda.</p>
         </div>
         @endif
     </div>
@@ -610,8 +605,8 @@
         </div>
         @else
         <div class="p-12 text-center text-gray-500">
-            <i class="fas fa-users-cog text-6xl mb-4 text-gray-300"></i>
-            <p class="text-sm text-gray-500">Nenhum organizador cadastrado ainda.</p>
+            <i class="fas fa-users-cog text-4xl mb-3 text-gray-300"></i>
+            <p class="text-sm">Nenhum organizador cadastrado ainda.</p>
         </div>
         @endif
     </div>
