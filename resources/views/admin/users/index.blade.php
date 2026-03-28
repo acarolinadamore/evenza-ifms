@@ -58,11 +58,11 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                         @if($user->role === 'administrador')
-                        <span class="text-purple-600 font-medium">Todos os eventos</span>
+                        <span class="text-gray-600">Todos os eventos</span>
                         @elseif($user->eventos->count() > 0)
-                        <span class="text-blue-600">{{ $user->eventos->count() }} evento(s)</span>
+                        <span class="text-gray-600">{{ $user->eventos->count() }} evento(s)</span>
                         @else
-                        <span class="text-green-600">Todos os eventos</span>
+                        <span class="text-gray-600">Todos os eventos</span>
                         @endif
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

@@ -58,6 +58,9 @@
                     <a href="#publico" class="text-white hover:text-acento transition-colors">
                         Para quem é
                     </a>
+                    <a href="#preco" class="text-white hover:text-acento transition-colors">
+                        Plano
+                    </a>
                     <a href="#contato" class="text-white hover:text-acento transition-colors">
                         Contato
                     </a>
@@ -74,6 +77,7 @@
             <div id="menu-mobile-conteudo" class="hidden md:hidden pb-4">
                 <a href="#por-que-escolher" class="block text-white py-2 hover:text-acento">Por que escolher</a>
                 <a href="#publico" class="block text-white py-2 hover:text-acento">Para quem é</a>
+                <a href="#preco" class="block text-white py-2 hover:text-acento">Plano</a>
                 <a href="#contato" class="block text-white py-2 hover:text-acento">Contato</a>
                 <a href="{{ route('painel') }}" class="block text-white py-2 hover:text-acento">Entrar</a>
             </div>
@@ -274,21 +278,63 @@
         </div>
     </section>
 
-    <section class="py-20 bg-primario text-white text-center relative">
-        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
-        <div class="container mx-auto px-4 relative z-10">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Comece agora!</h2>
-            <p class="text-xl mb-4 max-w-3xl mx-auto">
-                Facilite a gestão dos seus eventos com uma plataforma que oferece eficiência, controle e praticidade.
-            </p>
-            <p class="text-lg mb-8">Solicite uma demonstração ou entre em contato para saber mais.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#contato" class="bg-white text-primario px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all">
-                    Fale Conosco
-                </a>
-                <a href="#" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-primario transition-all">
-                    Agende um teste gratuito
-                </a>
+    <section id="preco" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-primario mb-4">Plano Simples e Transparente</h2>
+                <p class="text-xl text-gray-600">Tudo que você precisa em um único plano, sem complicação</p>
+            </div>
+
+            <div class="max-w-md mx-auto">
+                <div class="bg-white rounded-2xl shadow-2xl p-8 border-2 border-acento relative">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-acento text-white px-6 py-2 rounded-full text-sm font-bold">PLANO ÚNICO</span>
+                    </div>
+
+                    <div class="text-center mt-4 mb-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Evenza Pro</h3>
+                        <div class="flex items-end justify-center gap-2 mb-2">
+                            <span class="text-5xl font-bold text-primario">R$ 49</span>
+                            <span class="text-xl text-gray-600 mb-2">/mês</span>
+                        </div>
+                        <p class="text-gray-600">Tudo que você precisa para criar e gerenciar seus eventos</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Eventos ilimitados</strong> - crie quantos eventos quiser</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Landing pages personalizadas</strong> para cada evento</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Compartilhamento via link público</strong></span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Gestão completa de participantes</strong> e inscrições</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Painel de controle intuitivo</strong> e relatórios</span>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 text-xl mr-3 mt-1"></i>
+                            <span class="text-gray-700"><strong>Formulários personalizados</strong> ilimitados</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5567992429385" target="_blank" class="block w-full bg-gradient-to-r from-primario to-acento hover:from-primario_escuro hover:to-acento text-white text-center py-4 rounded-lg font-bold text-lg transition-all">
+                        Começar Agora
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <p class="text-gray-600 text-lg">Sem taxa de setup • Cancele quando quiser • Suporte em português</p>
             </div>
         </div>
     </section>
@@ -298,57 +344,55 @@
             <h2 class="text-3xl md:text-4xl font-bold text-center text-primario mb-12">
                 Fale Conosco
             </h2>
-            <div class="max-w-6xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-white p-6 rounded-lg shadow-sm flex items-center">
-                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mr-4">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mb-3">
                             <i class="fas fa-envelope"></i>
                         </div>
                         <div>
                             <h5 class="font-semibold mb-1">Email</h5>
-                            <p class="text-gray-600">contato@evenza.com.br</p>
+                            <p class="text-gray-600 text-sm">contato@evenza.com.br</p>
                         </div>
                     </div>
-                    
-                    <div class="bg-white p-6 rounded-lg shadow-sm flex items-center">
-                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mr-4">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mb-3">
                             <i class="fas fa-phone-alt"></i>
                         </div>
                         <div>
                             <h5 class="font-semibold mb-1">Telefone</h5>
-                            <p class="text-gray-600">(67) 3456-7890</p>
+                            <p class="text-gray-600 text-sm">(67) 99242-9385</p>
                         </div>
                     </div>
-                    
-                    <div class="bg-white p-6 rounded-lg shadow-sm flex items-center">
-                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mr-4">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mb-3">
                             <i class="fas fa-map-marker-alt"></i>
                         </div>
                         <div>
                             <h5 class="font-semibold mb-1">Endereço</h5>
-                            <p class="text-gray-600">Av. Brasil Central, 477 - Campo Grande MS</p>
+                            <p class="text-gray-600 text-sm">Av. Brasil Central, 477 - Campo Grande MS</p>
                         </div>
                     </div>
-                </div>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                    <div class="bg-white p-6 rounded-lg shadow-sm flex items-center">
-                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mr-4">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mb-3">
                             <i class="fas fa-clock"></i>
                         </div>
                         <div>
-                            <h5 class="font-semibold mb-1">Horário de Atendimento</h5>
-                            <p class="text-gray-600">Segunda a Sexta: 9h às 18h</p>
+                            <h5 class="font-semibold mb-1">Horário</h5>
+                            <p class="text-gray-600 text-sm">Seg a Sex: 9h às 18h</p>
                         </div>
                     </div>
-                    
-                    <div class="bg-white p-6 rounded-lg shadow-sm flex items-center">
-                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mr-4">
+
+                    <div class="bg-white p-6 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div class="w-16 h-16 bg-acento bg-opacity-10 rounded-full flex items-center justify-center text-acento text-2xl mb-3">
                             <i class="fas fa-headset"></i>
                         </div>
                         <div>
                             <h5 class="font-semibold mb-1">Suporte</h5>
-                            <p class="text-gray-600">suporte@evenza.com.br</p>
+                            <p class="text-gray-600 text-sm">suporte@evenza.com.br</p>
                         </div>
                     </div>
                 </div>
@@ -357,7 +401,7 @@
     </section>
 
     <section class="mapa-container w-full h-96 bg-gray-100">
-        <iframe 
+        <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.4634892847437!2d-54.638426!3d-20.451234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9486e7a7b7c6f7b7%3A0x7b7c6f7b7c6f7b7b!2sAv.%20Brasil%20Central%2C%20477%20-%20Vila%20Ipiranga%2C%20Campo%20Grande%20-%20MS!5e0!3m2!1spt-BR!2sbr!4v1641234567890!5m2!1spt-BR!2sbr"
             class="w-full h-full border-0"
             allowfullscreen=""
@@ -365,7 +409,6 @@
             referrerpolicy="no-referrer-when-downgrade"
             title="Localização Evenza - Av. Brasil Central, 477, Campo Grande MS">
         </iframe>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d119631.31151286111!2d-54.73645003021432!3d-20.445531602762436!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sifms!5e0!3m2!1spt-BR!2sbr!4v1753228740672!5m2!1spt-BR!2sbr" class="w-full h-full border-0" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </section>
 
     <footer class="bg-gray-900 text-white py-8">
