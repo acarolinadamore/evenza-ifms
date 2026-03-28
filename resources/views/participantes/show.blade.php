@@ -24,10 +24,10 @@
         <!-- Cards de Informações do Participante -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <!-- Card Email -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-envelope text-blue-600 text-lg"></i>
+                    <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-envelope text-[#AD8741] text-lg"></i>
                     </div>
                     <h3 class="text-sm font-bold text-gray-800">Email</h3>
                 </div>
@@ -41,10 +41,10 @@
             </div>
 
             <!-- Card Telefone -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-phone text-green-600 text-lg"></i>
+                    <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-phone text-[#AD8741] text-lg"></i>
                     </div>
                     <h3 class="text-sm font-bold text-gray-800">Telefone</h3>
                 </div>
@@ -78,10 +78,10 @@
             </div>
 
             <!-- Card Data de Nascimento -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-calendar text-purple-600 text-lg"></i>
+                    <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-calendar text-[#AD8741] text-lg"></i>
                     </div>
                     <h3 class="text-sm font-bold text-gray-800">Data de Nascimento</h3>
                 </div>
@@ -100,10 +100,10 @@
             </div>
 
             <!-- Card Sexo -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
+            <div class="bg-white rounded-lg shadow p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-venus-mars text-pink-600 text-lg"></i>
+                    <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                        <i class="fas fa-venus-mars text-[#AD8741] text-lg"></i>
                     </div>
                     <h3 class="text-sm font-bold text-gray-800">Sexo</h3>
                 </div>
@@ -121,10 +121,10 @@
 
         <!-- Card de Observações (se houver) -->
         @if($participante->observacoes)
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
             <div class="flex items-center mb-4">
-                <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center mr-3">
-                    <i class="fas fa-sticky-note text-yellow-600 text-lg"></i>
+                <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-sticky-note text-[#AD8741] text-lg"></i>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800">Observações</h3>
             </div>
@@ -133,10 +133,10 @@
         @endif
 
         <!-- Eventos Inscritos -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+        <div class="bg-white rounded-lg shadow p-6">
             <div class="flex items-center mb-4">
-                <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">
-                    <i class="fas fa-calendar-check text-indigo-600 text-lg"></i>
+                <div class="w-10 h-10 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-calendar-check text-[#AD8741] text-lg"></i>
                 </div>
                 <h3 class="text-lg font-bold text-gray-800">Eventos Inscritos</h3>
             </div>
