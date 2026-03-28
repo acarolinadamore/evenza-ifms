@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Evento;
 use App\Services\SlugService;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class EventosController extends Controller
 {
@@ -173,5 +174,35 @@ public function store(Request $request)
         $existe = $query->exists();
 
         return response()->json(['existe' => $existe]);
+    }
+
+    /**
+     * Gera relatório em PDF do evento
+     */
+    public function gerarRelatorio(Request $request, Evento $evento)
+    {
+        $secoes = $request->input('secoes', []);
+
+        // Carregar dados conforme seções selecionadas
+        $dados = [
+            'evento' => $evento,
+            'secoes' => $secoes,
+        ];
+
+        if (in_array('participantes', $secoes)) {
+            $dados['participantes'] = $evento->participantes()->orderBy('nome')->get();
+        }
+
+        if (in_array('organizadores', $secoes)) {
+            $dados['organizadores'] = $evento->organizadores()->orderBy('nome')->get();
+        }
+
+        // Gerar PDF
+        $pdf = Pdf::loadView('eventos.relatorio-pdf', $dados);
+        $pdf->setPaper('A4', 'portrait');
+
+        $nomeArquivo = 'relatorio-' . \Illuminate\Support\Str::slug($evento->nome) . '-' . date('Y-m-d') . '.pdf';
+
+        return $pdf->download($nomeArquivo);
     }
 }

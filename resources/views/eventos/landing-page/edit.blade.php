@@ -123,16 +123,6 @@
                     @endif
                 </div>
             </div>
-
-            <!-- Botões de Ação -->
-            <div class="flex justify-end gap-3">
-                <a href="/eventos/{{ $evento->id }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
-                    Cancelar
-                </a>
-                <button type="submit" class="inline-flex items-center justify-center px-6 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
-                    <i class="fas fa-save mr-2"></i>Salvar Configurações
-                </button>
-            </div>
         </form>
 
         <!-- Blocos de Conteúdo -->
@@ -257,27 +247,39 @@
 
             <!-- Legenda: Tipos de Blocos -->
             <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
-                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-3">Tipos de blocos disponíveis:</p>
-                <div class="flex flex-wrap gap-3">
-                    <div class="inline-flex items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                <p class="text-xs font-medium text-gray-500 uppercase tracking-wider mb-4">Tipos de Blocos Disponíveis</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800 flex-shrink-0">
                             <i class="fas fa-box mr-1"></i>Seção com imagem
                         </span>
+                        <div class="text-sm text-gray-600">
+                            Título, Imagem, texto
+                        </div>
                     </div>
-                    <div class="inline-flex items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800 flex-shrink-0">
                             <i class="fas fa-align-left mr-1"></i>Seção sem imagem
                         </span>
+                        <div class="text-sm text-gray-600">
+                            Título e Texto
+                        </div>
                     </div>
-                    <div class="inline-flex items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                    <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 flex-shrink-0">
                             <i class="fas fa-image mr-1"></i>Banner
                         </span>
+                        <div class="text-sm text-gray-600">
+                            Imagens de destaque
+                        </div>
                     </div>
-                    <div class="inline-flex items-center gap-2">
-                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                    <div class="flex items-start gap-3">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 flex-shrink-0">
                             <i class="fas fa-map-marker-alt mr-1"></i>Mapa
                         </span>
+                        <div class="text-sm text-gray-600">
+                            Localização do evento
+                        </div>
                     </div>
                 </div>
             </div>
@@ -405,6 +407,16 @@
                 </a>
             </div>
             @endif
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="flex justify-end gap-3">
+            <a href="/eventos/{{ $evento->id }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                Cancelar
+            </a>
+            <button type="submit" form="form-landing-page" class="inline-flex items-center justify-center px-6 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
+                <i class="fas fa-save mr-2"></i>Salvar Configurações
+            </button>
         </div>
     </div>
 </div>

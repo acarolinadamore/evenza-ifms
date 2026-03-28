@@ -39,6 +39,10 @@
             </div>
 
             <div class="flex gap-2">
+                <button onclick="document.getElementById('modal-relatorio').classList.remove('hidden')"
+                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 focus:shadow-outline focus:outline-none">
+                    <i class="fas fa-file-pdf mr-2"></i>Gerar Relatório
+                </button>
                 <a href="/eventos/editar/{{ $evento->id }}"
                    class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-yellow-500 rounded-md hover:bg-yellow-600 focus:ring-2 focus:ring-offset-2 focus:ring-yellow-600 focus:shadow-outline focus:outline-none">
                     <i class="fas fa-edit mr-2"></i>Editar Evento
@@ -823,4 +827,58 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
+
+<!-- Modal de Geração de Relatório -->
+<div id="modal-relatorio" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
+        <div class="mt-3">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">Gerar Relatório do Evento</h3>
+                <button onclick="document.getElementById('modal-relatorio').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <form action="{{ route('eventos.relatorio.gerar', $evento) }}" method="POST" target="_blank">
+                @csrf
+                <div class="mt-4 space-y-3">
+                    <p class="text-sm text-gray-600 mb-4">Selecione as seções que deseja incluir no relatório:</p>
+
+                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="informacoes" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <div class="ml-3">
+                            <span class="text-sm font-medium text-gray-900">Informações do Evento</span>
+                            <p class="text-xs text-gray-500">Dados básicos, data, horário, local, etc.</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="participantes" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <div class="ml-3">
+                            <span class="text-sm font-medium text-gray-900">Participantes Inscritos</span>
+                            <p class="text-xs text-gray-500">Lista de participantes com informações de contato</p>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                        <input type="checkbox" name="secoes[]" value="organizadores" checked class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <div class="ml-3">
+                            <span class="text-sm font-medium text-gray-900">Organizadores do Evento</span>
+                            <p class="text-xs text-gray-500">Equipe responsável pela organização</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="mt-6 flex gap-3">
+                    <button type="button" onclick="document.getElementById('modal-relatorio').classList.add('hidden')" class="flex-1 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-download mr-2"></i>Gerar PDF
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection

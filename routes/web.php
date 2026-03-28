@@ -36,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/eventos/excluir', [EventosController::class, 'destroy']);
     Route::put('/eventos/alterar', [EventosController::class, 'update']);
     Route::get('/api/eventos/verificar-slug', [EventosController::class, 'verificarSlug'])->name('eventos.verificar-slug');
+    Route::post('/eventos/{evento}/relatorio', [EventosController::class, 'gerarRelatorio'])->name('eventos.relatorio.gerar');
 
     Route::get('/participantes', [ParticipantesController::class, 'index']);
     Route::get('/participantes/novo', [ParticipantesController::class, 'create']);
