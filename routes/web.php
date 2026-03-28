@@ -45,6 +45,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/participantes/excluir', [ParticipantesController::class, 'destroy']);
     Route::put('/participantes/alterar', [ParticipantesController::class, 'update']);
 
+    // API para buscar participantes disponíveis e vincular múltiplos ao evento
+    Route::get('/api/participantes/disponiveis', [ParticipantesController::class, 'disponiveis']);
+    Route::post('/eventos/{evento}/participantes/vincular', [ParticipantesController::class, 'vincularMultiplos']);
+
     // Configuração da landing page do evento
     Route::get('/eventos/{evento}/landing-page', [EventoLandingPageController::class, 'edit'])->name('eventos.landing-page.edit');
     Route::put('/eventos/{evento}/landing-page', [EventoLandingPageController::class, 'update'])->name('eventos.landing-page.update');

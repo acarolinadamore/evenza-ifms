@@ -67,7 +67,7 @@
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                         <a href="{{ route('admin.users.edit', $user->id) }}"
-                           class="text-blue-600 hover:text-blue-900 mr-3">
+                           class="text-yellow-600 hover:text-yellow-800 mr-3">
                             <i class="fas fa-edit"></i> Editar
                         </a>
                         @if($user->id !== auth()->id())

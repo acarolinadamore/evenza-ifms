@@ -222,7 +222,7 @@
                 <span class="campo-tipo-label font-medium text-gray-700"></span>
             </div>
             <div class="flex gap-2">
-                <button type="button" class="text-blue-600 hover:text-blue-800 btn-editar-campo">
+                <button type="button" class="text-yellow-600 hover:text-yellow-800 btn-editar-campo">
                     <i class="fas fa-edit"></i>
                 </button>
                 <button type="button" class="text-red-600 hover:text-red-800 btn-remover-campo">

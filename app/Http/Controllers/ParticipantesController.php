@@ -104,4 +104,102 @@ class ParticipantesController extends Controller
         Participante::destroy($request->id);
         return redirect('/participantes')->with('sucesso', 'Participante excluído com sucesso!');
     }
+
+    /**
+     * Retorna lista de participantes disponíveis para seleção
+     */
+    public function disponiveis(Request $request)
+    {
+        $eventoId = $request->query('evento_id');
+        $organizacaoId = auth()->user()->organizacao_id;
+
+        // Buscar todos os eventos da organização
+        $eventosIds = Evento::where('organizacao_id', $organizacaoId)->pluck('id');
+
+        // Buscar emails e telefones dos participantes já inscritos neste evento
+        $jaInscritos = Participante::where('evento_id', $eventoId)
+            ->get()
+            ->map(function($p) {
+                return [
+                    'email' => $p->email,
+                    'telefone' => $p->telefone
+                ];
+            });
+
+        // Buscar todos os participantes da organização
+        $participantes = Participante::select('id', 'nome', 'email', 'telefone')
+            ->whereIn('evento_id', $eventosIds)
+            ->orderBy('nome')
+            ->get()
+            ->unique(function ($item) {
+                // Agrupar por nome + email + telefone para evitar duplicatas exatas
+                return $item->nome . '|' . ($item->email ?: '') . '|' . ($item->telefone ?: '');
+            })
+            ->filter(function($participante) use ($jaInscritos) {
+                // Excluir participantes que já estão no evento (por email ou telefone)
+                foreach ($jaInscritos as $inscrito) {
+                    if ($participante->email && $inscrito['email'] && $participante->email === $inscrito['email']) {
+                        return false;
+                    }
+                    if ($participante->telefone && $inscrito['telefone'] && $participante->telefone === $inscrito['telefone']) {
+                        return false;
+                    }
+                }
+                return true;
+            })
+            ->values();
+
+        return response()->json($participantes);
+    }
+
+    /**
+     * Vincula múltiplos participantes existentes a um evento
+     */
+    public function vincularMultiplos(Request $request, string $eventoId)
+    {
+        $participanteIds = $request->input('participantes', []);
+
+        if (empty($participanteIds)) {
+            return redirect('/eventos/' . $eventoId)->with('erro', 'Nenhum participante selecionado');
+        }
+
+        $evento = Evento::findOrFail($eventoId);
+        $count = 0;
+
+        foreach ($participanteIds as $participanteId) {
+            $participanteOriginal = Participante::find($participanteId);
+
+            if ($participanteOriginal) {
+                // Verifica se já existe um participante com mesmo email/telefone neste evento
+                $exists = Participante::where('evento_id', $eventoId)
+                    ->where(function($query) use ($participanteOriginal) {
+                        if ($participanteOriginal->email) {
+                            $query->where('email', $participanteOriginal->email);
+                        }
+                        if ($participanteOriginal->telefone) {
+                            $query->orWhere('telefone', $participanteOriginal->telefone);
+                        }
+                    })
+                    ->exists();
+
+                if (!$exists) {
+                    // Cria uma nova inscrição com os dados do participante
+                    $novoParticipante = new Participante();
+                    $novoParticipante->nome = $participanteOriginal->nome;
+                    $novoParticipante->email = $participanteOriginal->email;
+                    $novoParticipante->telefone = $participanteOriginal->telefone;
+                    $novoParticipante->is_whatsapp = $participanteOriginal->is_whatsapp;
+                    $novoParticipante->data_nascimento = $participanteOriginal->data_nascimento;
+                    $novoParticipante->idade = $participanteOriginal->idade;
+                    $novoParticipante->sexo = $participanteOriginal->sexo;
+                    $novoParticipante->observacoes = $participanteOriginal->observacoes;
+                    $novoParticipante->evento_id = $eventoId;
+                    $novoParticipante->save();
+                    $count++;
+                }
+            }
+        }
+
+        return redirect('/eventos/' . $eventoId)->with('sucesso', "$count participante(s) adicionado(s) ao evento!");
+    }
 }

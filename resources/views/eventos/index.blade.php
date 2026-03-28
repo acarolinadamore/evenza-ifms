@@ -79,21 +79,26 @@
                                     </a>
                                 </td>
                                 <td class="px-5 py-4 text-sm align-middle">
-                                    @php
-                                        $dataEvento = \Carbon\Carbon::parse($evento->data_evento)->startOfDay();
-                                        $hoje = \Carbon\Carbon::now()->startOfDay();
-                                        $diasRestantes = (int) $hoje->diffInDays($dataEvento, false);
-                                    @endphp
-                                    <div class="flex items-center gap-2">
-                                        <span class="whitespace-nowrap">{{ date('d/m/Y', strtotime($evento->data_evento)) }}</span>
-                                        @if($diasRestantes > 0)
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 whitespace-nowrap">
-                                                Faltam {{ $diasRestantes }} dia{{ $diasRestantes > 1 ? 's' : '' }}
-                                            </span>
-                                        @elseif($diasRestantes == 0)
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 whitespace-nowrap">
-                                                Hoje
-                                            </span>
+                                    @if($evento->data_evento)
+                                        @php
+                                            $dataEvento = \Carbon\Carbon::parse($evento->data_evento)->startOfDay();
+                                            $hoje = \Carbon\Carbon::now()->startOfDay();
+                                            $diasRestantes = (int) $hoje->diffInDays($dataEvento, false);
+                                        @endphp
+                                        <div class="flex items-center gap-2">
+                                            <span class="whitespace-nowrap">{{ date('d/m/Y', strtotime($evento->data_evento)) }}</span>
+                                            @if($diasRestantes > 0)
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 whitespace-nowrap">
+                                                    Faltam {{ $diasRestantes }} dia{{ $diasRestantes > 1 ? 's' : '' }}
+                                                </span>
+                                            @elseif($diasRestantes == 0)
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 whitespace-nowrap">
+                                                    Hoje
+                                                </span>
+                                            @endif
+                                        </div>
+                                    @else
+                                        <span class="text-gray-400 text-xs">Não definida</span>
                                     @endif
                                 </td>
                                 <td class="px-5 py-4 text-sm align-middle">

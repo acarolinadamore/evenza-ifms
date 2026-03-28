@@ -141,12 +141,35 @@
                 <h3 class="text-lg font-bold text-gray-800">Eventos Inscritos</h3>
             </div>
 
-            @if($historico->count() > 0)
-                <div class="mb-3">
-                    <span class="text-2xl font-bold text-gray-900">{{ $historico->count() }}</span>
-                    <span class="text-sm text-gray-600 ml-2">evento{{ $historico->count() > 1 ? 's' : '' }}</span>
-                </div>
+            @if($participante->evento || $historico->count() > 0)
                 <div class="space-y-3">
+                    @if($participante->evento)
+                    <div class="border rounded-lg p-4 hover:bg-gray-50 transition">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <h4 class="text-base font-bold text-gray-800 mb-2">
+                                    {{ $participante->evento->nome }}
+                                </h4>
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>
+                                        <i class="fas fa-calendar text-gray-400 mr-1"></i>
+                                        {{ $participante->evento->data_evento ? date('d/m/Y', strtotime($participante->evento->data_evento)) : 'Não definida' }}
+                                    </div>
+                                    @if($participante->evento->local)
+                                    <div>
+                                        <i class="fas fa-map-marker-alt text-gray-400 mr-1"></i>
+                                        {{ $participante->evento->local }}
+                                    </div>
+                                    @endif
+                                </div>
+                            </div>
+                            <a href="/eventos/{{ $participante->evento->id }}"
+                               class="inline-flex items-center justify-center px-3 py-2 text-xs font-medium tracking-wide text-white transition-colors duration-200 bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-700 focus:shadow-outline focus:outline-none ml-4">
+                                Ver detalhes
+                            </a>
+                        </div>
+                    </div>
+                    @endif
                     @foreach($historico as $registro)
                     @if($registro->evento)
                     <div class="border rounded-lg p-4 hover:bg-gray-50 transition">
@@ -155,11 +178,17 @@
                                 <h4 class="text-base font-bold text-gray-800 mb-2">
                                     {{ $registro->evento->nome }}
                                 </h4>
-                                <div class="text-sm text-gray-600">
-                                    <span class="inline-block mr-4">
+                                <div class="text-sm text-gray-600 space-y-1">
+                                    <div>
                                         <i class="fas fa-calendar text-gray-400 mr-1"></i>
                                         {{ $registro->evento->data_evento ? date('d/m/Y', strtotime($registro->evento->data_evento)) : 'Não definida' }}
-                                    </span>
+                                    </div>
+                                    @if($registro->evento->local)
+                                    <div>
+                                        <i class="fas fa-map-marker-alt text-gray-400 mr-1"></i>
+                                        {{ $registro->evento->local }}
+                                    </div>
+                                    @endif
                                 </div>
                             </div>
                             <a href="/eventos/{{ $registro->evento->id }}"

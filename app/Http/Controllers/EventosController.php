@@ -60,8 +60,8 @@ public function store(Request $request)
     }
 
     $evento->descricao = $request->descricao ?? null;
-    $evento->data_evento = $request->data_evento ?? null;
-    $evento->hora_evento = $request->hora_evento ?? null;
+    $evento->data_evento = $request->data_evento ?: null;
+    $evento->hora_evento = $request->hora_evento ?: null;
     $evento->local = $request->local ?? null;
     $evento->endereco = $request->endereco ?? null;
     $evento->valor_ingresso = $request->valor_ingresso ?? null;
@@ -101,8 +101,8 @@ public function store(Request $request)
     }
 
     $evento->descricao = $request->descricao ?? null;
-    $evento->data_evento = $request->data_evento ?? null;
-    $evento->hora_evento = $request->hora_evento ?? null;
+    $evento->data_evento = $request->data_evento ?: null;
+    $evento->hora_evento = $request->hora_evento ?: null;
     $evento->local = $request->local ?? null;
     $evento->endereco = $request->endereco ?? null;
     $evento->valor_ingresso = $request->valor_ingresso ?? null;
