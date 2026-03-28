@@ -47,7 +47,7 @@
 
     <div>
         <label for="sexo" class="block text-sm font-medium text-gray-700 mb-2">
-            <i class="fas fa-venus-mars mr-1 text-pink-600"></i>Sexo <span class="text-gray-400 font-normal">(opcional)</span>
+            Sexo <span class="text-gray-400 font-normal">(opcional)</span>
         </label>
         <select id="sexo" name="sexo"
                 class="flex w-full h-10 px-4 pr-12 py-2 text-sm bg-white border rounded-lg border-gray-300 ring-offset-background focus:border-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-900 appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27currentColor%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3e%3cpolyline points=%276 9 12 15 18 9%27%3e%3c/polyline%3e%3c/svg%3e')] bg-[length:1.2em] bg-[right_0.7rem_center] bg-no-repeat hover:border-gray-400 transition-colors">
@@ -60,7 +60,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
             <label for="data_nascimento" class="block text-sm font-medium text-gray-700 mb-2">
-                <i class="fas fa-calendar mr-1 text-blue-600"></i>Data Nascimento <span class="text-gray-400 font-normal">(opcional)</span>
+                Data Nascimento <span class="text-gray-400 font-normal">(opcional)</span>
             </label>
             <input type="date"
                    @isset($participante->data_nascimento) value="{{ $participante->data_nascimento->format('Y-m-d') }}" @endisset
@@ -70,7 +70,7 @@
 
         <div>
             <label for="idade" class="block text-sm font-medium text-gray-700 mb-2">
-                <i class="fas fa-birthday-cake mr-1 text-purple-600"></i>Idade <span class="text-gray-400 font-normal">(opcional)</span>
+                Idade <span class="text-gray-400 font-normal">(opcional)</span>
             </label>
             <input type="number"
                    @isset($participante->idade) value="{{ $participante->idade }}" @endisset
@@ -101,7 +101,7 @@
 
     <div>
         <label for="observacoes" class="block text-sm font-medium text-gray-700 mb-2">
-            <i class="fas fa-sticky-note mr-1 text-yellow-600"></i>Observações <span class="text-gray-400 font-normal">(opcional)</span>
+            Observações <span class="text-gray-400 font-normal">(opcional)</span>
         </label>
         <textarea id="observacoes" name="observacoes" rows="4"
                   class="flex w-full px-3 py-2 text-sm bg-white border rounded-md border-neutral-300 ring-offset-background placeholder:text-neutral-500 focus:border-neutral-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
