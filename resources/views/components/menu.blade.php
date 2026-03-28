@@ -29,7 +29,7 @@
                 @if(auth()->user()->isSuperAdmin())
                 <!-- Super Admin Dropdown -->
                 <div x-data="{ open: false }" @click.away="open = false" class="relative">
-                    <button @click="open = !open" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-4 py-2 rounded-lg text-white font-medium inline-flex items-center transition-all">
+                    <button @click="open = !open" class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] px-4 py-2 rounded-lg text-white font-medium inline-flex items-center transition-all">
                         <i class="fas fa-crown mr-2 text-sm"></i>
                         <span>Super Admin</span>
                         <i class="fas fa-chevron-down ml-2 text-xs" :class="{'rotate-180': open}"></i>
@@ -54,7 +54,7 @@
                 @elseif(auth()->user()->isAdmin())
                 <!-- Admin Dropdown -->
                 <div x-data="{ open: false }" @click.away="open = false" class="relative">
-                    <button @click="open = !open" class="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-700 hover:to-red-700 px-4 py-2 rounded-lg text-white font-medium inline-flex items-center transition-all">
+                    <button @click="open = !open" class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] px-4 py-2 rounded-lg text-white font-medium inline-flex items-center transition-all">
                         <i class="fas fa-shield-alt mr-2 text-sm"></i>
                         <span>Administração</span>
                         <i class="fas fa-chevron-down ml-2 text-xs" :class="{'rotate-180': open}"></i>

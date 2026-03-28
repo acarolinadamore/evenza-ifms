@@ -7,7 +7,7 @@
     <div class="flex items-center justify-between mb-8">
         <h1 class="text-3xl font-bold text-gray-800">Gerenciar Usuários</h1>
         <a href="{{ route('admin.users.create') }}"
-           class="bg-gradient-to-r from-purple-600 to-red-600 hover:from-purple-700 hover:to-red-700 text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
+           class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
             <i class="fas fa-plus mr-2"></i> Novo Usuário
         </a>
     </div>

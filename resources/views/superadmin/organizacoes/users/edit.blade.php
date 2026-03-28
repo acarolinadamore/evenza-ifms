@@ -72,7 +72,7 @@
                 Cancelar
             </a>
             <button type="submit"
-                    class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-2 rounded-lg">
+                    class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-6 py-2 rounded-lg">
                 Salvar Alterações
             </button>
         </div>

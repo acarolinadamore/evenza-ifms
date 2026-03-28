@@ -9,7 +9,7 @@
         <p class="text-gray-600 mt-2">Gerenciar todas as organizações do sistema</p>
     </div>
     <a href="{{ route('superadmin.organizacoes.create') }}"
-       class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
+       class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
         <i class="fas fa-plus mr-2"></i>
         Nova Organização
     </a>
