@@ -499,7 +499,7 @@
     </div>
 
     <!-- Footer -->
-    <footer class="bg-principal text-white py-4 mt-12">
+    <footer class="bg-principal text-white py-4">
         <div class="container mx-auto px-4 text-center">
             <!-- Rodapé reservado para informações futuras -->
         </div>
