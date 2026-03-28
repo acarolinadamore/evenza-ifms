@@ -128,13 +128,23 @@
 
     <!-- Container de Blocos (para drag and drop) -->
     <div id="blocos-container">
-    <!-- Blocos de Conteúdo -->
-    @foreach($evento->blocos as $bloco)
+    <!-- Blocos de Conteúdo (exceto mapa) -->
+    @foreach($evento->blocos->where('tipo', '!=', 'mapa') as $bloco)
         @if($bloco->tipo === 'hero')
             @php
-                $heroStyle = 'background-color: var(--cor-principal);';
-                if($bloco->conteudo && isset($bloco->conteudo['imagem_fundo'])) {
-                    $heroStyle = "background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('" . asset('storage/' . $bloco->conteudo['imagem_fundo']) . "'); background-size: cover; background-position: center;";
+                // Se não houver imagem de fundo, usa cor sólida
+                if(!$bloco->conteudo || !isset($bloco->conteudo['imagem_fundo'])) {
+                    $heroStyle = 'background-color: var(--cor-principal);';
+                } else {
+                    // Se houver imagem, converte a cor principal em RGB e aplica overlay com 40% de opacidade
+                    $corPrincipal = $evento->tema->cor_principal ?? '#1a1a1a';
+                    // Converter hex para RGB
+                    $hex = ltrim($corPrincipal, '#');
+                    $r = hexdec(substr($hex, 0, 2));
+                    $g = hexdec(substr($hex, 2, 2));
+                    $b = hexdec(substr($hex, 4, 2));
+
+                    $heroStyle = "background-image: linear-gradient(rgba($r,$g,$b,0.4), rgba($r,$g,$b,0.4)), url('" . asset('storage/' . $bloco->conteudo['imagem_fundo']) . "'); background-size: cover; background-position: center;";
                 }
 
                 // Ordem padrão dos componentes
@@ -238,7 +248,7 @@
                 <div class="container mx-auto px-4">
                     <div class="max-w-4xl mx-auto">
                         @if($bloco->conteudo && isset($bloco->conteudo['titulo']))
-                        <h2 class="text-4xl font-bold text-principal mb-8 text-center">{{ $bloco->conteudo['titulo'] }}</h2>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">{{ $bloco->conteudo['titulo'] }}</h2>
                         @endif
 
                         @if($bloco->conteudo && isset($bloco->conteudo['texto']))
@@ -254,7 +264,7 @@
             <section class="py-16 bg-gray-50">
                 <div class="container mx-auto px-4">
                     <div class="max-w-4xl mx-auto">
-                        <h2 class="text-4xl font-bold text-principal mb-12 text-center">Agenda do Evento</h2>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">Agenda do Evento</h2>
 
                         @if($bloco->conteudo && isset($bloco->conteudo['itens']))
                         <div class="space-y-6">
@@ -265,7 +275,7 @@
                                         {{ $item['horario'] ?? '' }}
                                     </div>
                                     <div class="flex-1">
-                                        <h3 class="text-xl font-bold text-principal mb-2">{{ $item['titulo'] ?? '' }}</h3>
+                                        <h3 class="text-xl font-bold text-gray-800 mb-2">{{ $item['titulo'] ?? '' }}</h3>
                                         @if(isset($item['descricao']))
                                         <p class="text-gray-600">{{ $item['descricao'] }}</p>
                                         @endif
@@ -297,36 +307,12 @@
             </section>
             @endif
 
-        @elseif($bloco->tipo === 'mapa')
-            @if($bloco->conteudo && isset($bloco->conteudo['iframe']))
-            <section class="bloco-secao bg-gray-50 py-12" data-bloco-id="{{ $bloco->id }}">
-                <div class="bloco-handle">
-                    <i class="fas fa-grip-vertical"></i>
-                    <span>Arrastar</span>
-                </div>
-                <div class="container mx-auto px-4 mb-8">
-                    <h2 class="text-4xl font-bold text-principal text-center">Localização</h2>
-                </div>
-                <div class="w-full h-96">
-                    {!! $bloco->conteudo['iframe'] !!}
-                </div>
-            </section>
-            <style>
-                /* Força o iframe do mapa a ocupar 100% */
-                section[data-bloco-id="{{ $bloco->id }}"] iframe {
-                    width: 100% !important;
-                    height: 100% !important;
-                    border: 0;
-                }
-            </style>
-            @endif
-
         @elseif($bloco->tipo === 'galeria')
             @if($bloco->conteudo && isset($bloco->conteudo['imagens']))
             <section class="py-16 bg-white">
                 <div class="container mx-auto px-4">
                     <div class="max-w-6xl mx-auto">
-                        <h2 class="text-4xl font-bold text-principal mb-12 text-center">Galeria</h2>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-12 text-center">Galeria</h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             @foreach($bloco->conteudo['imagens'] as $imagem)
                             <div class="aspect-square rounded-lg overflow-hidden shadow-lg">
@@ -360,7 +346,9 @@
         <div class="container mx-auto px-4">
             <div class="max-w-2xl mx-auto">
                 <div class="bg-white rounded-lg shadow-lg p-8">
-                    <h2 class="text-3xl font-bold text-principal mb-6 text-center">{{ $formulario->nome }}</h2>
+                    @if($formulario->mostrar_titulo ?? true)
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">{{ $formulario->nome }}</h2>
+                    @endif
 
                     <form action="{{ route('landing-page.formulario.submit', [$evento->slug, $formulario->slug]) }}"
                           method="POST"
@@ -485,6 +473,32 @@
             </div>
         </div>
     </section>
+    @endforeach
+
+    <!-- Blocos de Mapa (após formulários) -->
+    @foreach($evento->blocos->where('tipo', 'mapa') as $bloco)
+        @if($bloco->conteudo && isset($bloco->conteudo['iframe']))
+        <section class="bloco-secao bg-gray-50 pt-12" data-bloco-id="{{ $bloco->id }}">
+            <div class="bloco-handle">
+                <i class="fas fa-grip-vertical"></i>
+                <span>Arrastar</span>
+            </div>
+            <div class="container mx-auto px-4 mb-8">
+                <h2 class="text-4xl font-bold text-gray-800 text-center">Localização</h2>
+            </div>
+            <div class="w-full h-96">
+                {!! $bloco->conteudo['iframe'] !!}
+            </div>
+        </section>
+        <style>
+            /* Força o iframe do mapa a ocupar 100% */
+            section[data-bloco-id="{{ $bloco->id }}"] iframe {
+                width: 100% !important;
+                height: 100% !important;
+                border: 0;
+            }
+        </style>
+        @endif
     @endforeach
     </div>
     <!-- Fim do Container de Blocos -->

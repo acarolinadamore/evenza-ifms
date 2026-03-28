@@ -121,7 +121,8 @@ class EventoFormularioController extends Controller
                 'nome' => $request->input('nome'),
                 'slug' => $slug,
                 'mensagem_sucesso' => $request->input('mensagem_sucesso'),
-                'ativo' => $request->boolean('ativo')
+                'ativo' => $request->boolean('ativo'),
+                'mostrar_titulo' => $request->boolean('mostrar_titulo')
             ];
 
             // Processar cor de fundo

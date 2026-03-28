@@ -28,10 +28,21 @@
                     <!-- Nome do Formulário -->
                     <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
                         <h2 class="text-lg font-bold text-gray-800 mb-4">Nome do Formulário</h2>
-                        <div>
+                        <div class="mb-4">
                             <input type="text" name="nome" required
                                    value="{{ old('nome', $formulario->nome) }}"
                                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+
+                        <!-- Checkbox Mostrar Título -->
+                        <div class="pt-4 border-t border-gray-200">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" name="mostrar_titulo" value="1"
+                                       {{ old('mostrar_titulo', $formulario->mostrar_titulo ?? true) ? 'checked' : '' }}
+                                       class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-2 text-sm text-gray-700">Mostrar título na landing page</span>
+                            </label>
+                            <p class="text-xs text-gray-500 mt-1 ml-6">Desmarque para ocultar o título do formulário na página pública</p>
                         </div>
                     </div>
 
@@ -353,6 +364,11 @@
                 const obrigatorioInput = campoItem.querySelector('.campo-obrigatorio-input');
                 if (obrigatorioInput) {
                     obrigatorioInput.checked = dadosIniciais.obrigatorio || false;
+                }
+            } else {
+                // Auto-preencher label para campos específicos
+                if (['nome', 'email', 'telefone'].includes(tipo)) {
+                    campoItem.querySelector('.campo-label-input').value = config.label;
                 }
             }
 

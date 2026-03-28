@@ -15,6 +15,7 @@ class EventoFormulario extends Model
         'mensagem_sucesso',
         'ordem',
         'ativo',
+        'mostrar_titulo',
         'exibir_landing_page',
         'background_cor',
         'background_imagem'
@@ -22,6 +23,7 @@ class EventoFormulario extends Model
 
     protected $casts = [
         'ativo' => 'boolean',
+        'mostrar_titulo' => 'boolean',
         'exibir_landing_page' => 'boolean'
     ];
 

@@ -62,6 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/eventos/{evento}/blocos/{bloco}', [EventoBlocoController::class, 'update'])->name('eventos.blocos.update');
     Route::delete('/eventos/{evento}/blocos/{bloco}', [EventoBlocoController::class, 'destroy'])->name('eventos.blocos.destroy');
     Route::post('/eventos/{evento}/blocos/reordenar', [EventoBlocoController::class, 'reorder'])->name('eventos.blocos.reorder');
+    Route::post('/eventos/{evento}/blocos/{bloco}/ordem-componentes', [EventoBlocoController::class, 'updateComponentsOrder'])->name('eventos.blocos.ordem-componentes');
 
     // Gerenciamento de formulários
     Route::get('/eventos/{evento}/formularios', [EventoFormularioController::class, 'index'])->name('eventos.formularios.index');
@@ -71,6 +72,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/eventos/{evento}/formularios/{formulario}', [EventoFormularioController::class, 'update'])->name('eventos.formularios.update');
     Route::delete('/eventos/{evento}/formularios/{formulario}', [EventoFormularioController::class, 'destroy'])->name('eventos.formularios.destroy');
     Route::post('/eventos/{evento}/formularios/reordenar', [EventoFormularioController::class, 'reorder'])->name('eventos.formularios.reorder');
+    Route::post('/eventos/{evento}/formularios/{formulario}/landing-page-config', [EventoFormularioController::class, 'updateLandingPageConfig'])->name('eventos.formularios.landing-page-config');
 
     // Visualização de respostas dos formulários
     Route::get('/eventos/{evento}/formularios/{formulario}/respostas', [FormularioRespostaController::class, 'index'])->name('eventos.formularios.respostas.index');

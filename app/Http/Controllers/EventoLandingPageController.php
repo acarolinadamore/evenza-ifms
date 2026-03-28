@@ -26,7 +26,16 @@ class EventoLandingPageController extends Controller
             ]);
         }
 
-        return view('eventos.landing-page.edit', compact('evento'));
+        // Carrega os blocos do evento
+        $blocos = $evento->blocos()->orderBy('ordem')->get();
+
+        // Carrega os formulários do evento
+        $formularios = $evento->formularios()
+            ->with(['campos', 'respostas'])
+            ->orderBy('ordem')
+            ->get();
+
+        return view('eventos.landing-page.edit', compact('evento', 'blocos', 'formularios'));
     }
 
     /**
