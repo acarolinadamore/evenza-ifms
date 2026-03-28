@@ -8,50 +8,50 @@
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <div class="bg-[#F7F3EC] rounded-lg shadow p-6">
+    <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-sm text-gray-600 mb-2">Total de Organizações</p>
                 <p class="text-3xl font-bold text-gray-800">{{ $stats['total_organizacoes'] }}</p>
             </div>
-            <div class="bg-[#AD8741] p-4 rounded-lg">
-                <i class="fas fa-building text-2xl text-white"></i>
+            <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                <i class="fas fa-building text-2xl text-[#AD8741]"></i>
             </div>
         </div>
     </div>
 
-    <div class="bg-[#F7F3EC] rounded-lg shadow p-6">
+    <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-sm text-gray-600 mb-2">Organizações Ativas</p>
                 <p class="text-3xl font-bold text-gray-800">{{ $stats['organizacoes_ativas'] }}</p>
             </div>
-            <div class="bg-[#AD8741] p-4 rounded-lg">
-                <i class="fas fa-check-circle text-2xl text-white"></i>
+            <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                <i class="fas fa-check-circle text-2xl text-[#AD8741]"></i>
             </div>
         </div>
     </div>
 
-    <div class="bg-[#F7F3EC] rounded-lg shadow p-6">
+    <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-sm text-gray-600 mb-2">Total de Usuários</p>
                 <p class="text-3xl font-bold text-gray-800">{{ $stats['total_usuarios'] }}</p>
             </div>
-            <div class="bg-[#AD8741] p-4 rounded-lg">
-                <i class="fas fa-users text-2xl text-white"></i>
+            <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                <i class="fas fa-users text-2xl text-[#AD8741]"></i>
             </div>
         </div>
     </div>
 
-    <div class="bg-[#F7F3EC] rounded-lg shadow p-6">
+    <div class="bg-white rounded-lg shadow p-6">
         <div class="flex items-center justify-between">
             <div>
                 <p class="text-sm text-gray-600 mb-2">Total de Eventos</p>
                 <p class="text-3xl font-bold text-gray-800">{{ $stats['total_eventos'] }}</p>
             </div>
-            <div class="bg-[#AD8741] p-4 rounded-lg">
-                <i class="fas fa-calendar text-2xl text-white"></i>
+            <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
+                <i class="fas fa-calendar text-2xl text-[#AD8741]"></i>
             </div>
         </div>
     </div>

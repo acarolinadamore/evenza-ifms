@@ -343,7 +343,7 @@
                 @endif
             </div>
             <a href="{{ route('eventos.landing-page.edit', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                 <i class="fas fa-desktop mr-2"></i>Configurar Landing Page
             </a>
         </div>
@@ -392,7 +392,7 @@
         <div class="p-6 border-b flex justify-between items-center">
             <h2 class="text-2xl font-bold text-gray-800">Participantes Inscritos</h2>
             <a href="/participantes/novo?evento_id={{ $evento->id }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Participante
             </a>
         </div>
@@ -521,10 +521,6 @@
         <div class="p-12 text-center text-gray-500">
             <i class="fas fa-users text-6xl mb-4 text-gray-300"></i>
             <p class="text-lg">Nenhum participante inscrito ainda.</p>
-            <a href="/participantes/novo?evento_id={{ $evento->id }}"
-               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
-                <i class="fas fa-user-plus mr-2"></i>Adicionar Primeiro Participante
-            </a>
         </div>
         @endif
     </div>
@@ -534,7 +530,7 @@
         <div class="p-6 border-b flex justify-between items-center">
             <h2 class="text-2xl font-bold text-gray-800">Organizadores do Evento</h2>
             <a href="{{ route('eventos.organizadores.index', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+               class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                 <i class="fas fa-user-plus mr-2"></i>Adicionar Organizador
             </a>
         </div>
@@ -616,10 +612,6 @@
         <div class="p-12 text-center text-gray-500">
             <i class="fas fa-users-cog text-6xl mb-4 text-gray-300"></i>
             <p class="text-sm text-gray-500">Nenhum organizador cadastrado ainda.</p>
-            <a href="{{ route('eventos.organizadores.index', $evento) }}"
-               class="inline-flex items-center justify-center px-4 py-2 mt-4 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
-                <i class="fas fa-user-plus mr-2"></i>Adicionar Primeiro Organizador
-            </a>
         </div>
         @endif
     </div>

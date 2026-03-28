@@ -132,7 +132,7 @@
                     <p class="text-sm text-gray-600 mt-1">Gerencie seções de hero, descrição, agenda, banners e mais</p>
                 </div>
                 <a href="{{ route('eventos.blocos.index', $evento) }}"
-                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                     <i class="fas fa-th-large mr-2"></i>Gerenciar Blocos
                 </a>
             </div>
@@ -151,7 +151,7 @@
                     <p class="text-sm text-gray-600 mt-1">Crie formulários personalizados para captar informações dos participantes</p>
                 </div>
                 <a href="{{ route('eventos.formularios.index', $evento) }}"
-                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] focus:ring-2 focus:ring-offset-2 focus:ring-[#ad8741] focus:shadow-outline focus:outline-none">
+                   class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                     <i class="fas fa-clipboard-list mr-2"></i>Gerenciar Formulários
                 </a>
             </div>
@@ -167,7 +167,7 @@
                 <a href="/eventos/{{ $evento->id }}" class="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
                     Cancelar
                 </a>
-                <button type="submit" class="inline-flex items-center justify-center px-6 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-gray-800 hover:bg-gray-900 focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 focus:shadow-outline focus:outline-none">
+                <button type="submit" class="inline-flex items-center justify-center px-6 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 rounded-md bg-green-600 hover:bg-green-700 focus:ring-2 focus:ring-offset-2 focus:ring-green-600 focus:shadow-outline focus:outline-none">
                     <i class="fas fa-save mr-2"></i>Salvar Configurações
                 </button>
             </div>

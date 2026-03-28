@@ -129,13 +129,9 @@
         <div class="bg-white rounded-lg shadow-sm p-12 text-center">
             <i class="fas fa-th-large text-6xl text-gray-300 mb-4"></i>
             <h3 class="text-xl font-bold text-gray-800 mb-2">Nenhum bloco criado ainda</h3>
-            <p class="text-gray-600 mb-6">
+            <p class="text-gray-600">
                 Comece adicionando blocos de conteúdo para construir sua landing page.
             </p>
-            <a href="{{ route('eventos.blocos.create', $evento) }}"
-               class="inline-flex items-center px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700">
-                <i class="fas fa-plus mr-2"></i>Criar Primeiro Bloco
-            </a>
         </div>
         @endif
 
