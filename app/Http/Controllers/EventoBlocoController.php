@@ -71,10 +71,21 @@ class EventoBlocoController extends Controller
             'conteudo' => 'nullable|array'
         ]);
 
+        $conteudoProcessado = $this->processarConteudo($request, $bloco);
+
+        // Debug temporário
+        if ($request->input('tipo') === 'hero') {
+            \Log::info('=== DEBUG HERO BLOCO ===');
+            \Log::info('Has imagem: ' . ($request->hasFile('conteudo.imagem') ? 'SIM' : 'NÃO'));
+            \Log::info('Has imagem_fundo: ' . ($request->hasFile('conteudo.imagem_fundo') ? 'SIM' : 'NÃO'));
+            \Log::info('Conteúdo processado: ' . json_encode($conteudoProcessado));
+            \Log::info('====================');
+        }
+
         $bloco->update([
             'tipo' => $request->input('tipo'),
             'ativo' => $request->boolean('ativo'),
-            'conteudo' => $this->processarConteudo($request, $bloco)
+            'conteudo' => $conteudoProcessado
         ]);
 
         return back()->with('success', 'Bloco atualizado com sucesso!');
