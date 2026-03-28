@@ -299,14 +299,16 @@
 
         @elseif($bloco->tipo === 'mapa')
             @if($bloco->conteudo && isset($bloco->conteudo['iframe']))
-            <section class="bloco-secao py-16 bg-gray-50" data-bloco-id="{{ $bloco->id }}">
+            <section class="bloco-secao bg-gray-50" data-bloco-id="{{ $bloco->id }}">
                 <div class="bloco-handle">
                     <i class="fas fa-grip-vertical"></i>
                     <span>Arrastar</span>
                 </div>
-                <div class="w-full">
+                <div class="py-12 container mx-auto px-4">
                     <h2 class="text-4xl font-bold text-principal mb-8 text-center">Localização</h2>
-                    <div class="aspect-video overflow-hidden shadow-lg">
+                </div>
+                <div class="w-full">
+                    <div class="aspect-video overflow-hidden">
                         {!! $bloco->conteudo['iframe'] !!}
                     </div>
                 </div>

@@ -86,6 +86,9 @@ class EventoBlocoController extends Controller
                 foreach ($files as $key => $file) {
                     if ($file) {
                         \Log::info("  - {$key}: " . $file->getClientOriginalName() . " (" . $file->getSize() . " bytes)");
+                        \Log::info("    isValid: " . ($file->isValid() ? 'SIM' : 'NÃO'));
+                        \Log::info("    Error: " . $file->getError());
+                        \Log::info("    Path: " . $file->getPathname());
                     }
                 }
             }
