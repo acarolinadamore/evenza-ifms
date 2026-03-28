@@ -53,12 +53,12 @@
         <!-- Cards de Informações -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 mb-8">
             <!-- Card Data -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-calendar-alt text-red-600 text-lg"></i>
-                    </div>
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Data</h3>
+                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-calendar-alt text-white text-lg"></i>
+                    </div>
                 </div>
                 @if($evento->data_evento)
                     <div class="text-base font-normal text-gray-900 mb-2">
@@ -97,12 +97,12 @@
 
             <!-- Card Hora -->
             @if($evento->hora_evento)
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-clock text-orange-600 text-lg"></i>
-                    </div>
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Hora</h3>
+                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-clock text-white text-lg"></i>
+                    </div>
                 </div>
                 <div class="text-base font-normal text-gray-900">
                     {{ date('H:i', strtotime($evento->hora_evento)) }}
@@ -111,12 +111,12 @@
             @endif
 
             <!-- Card Local -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-map-marker-alt text-blue-600 text-lg"></i>
-                    </div>
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Local</h3>
+                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-map-marker-alt text-white text-lg"></i>
+                    </div>
                 </div>
                 @if($evento->local)
                 <div class="flex items-start justify-between gap-2 mb-2">
@@ -139,12 +139,12 @@
             </div>
 
             <!-- Card Participantes -->
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-users text-green-600 text-lg"></i>
-                    </div>
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Participantes</h3>
+                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-users text-white text-lg"></i>
+                    </div>
                 </div>
                 @if($evento->capacidade)
                     <div class="text-lg font-normal text-gray-900 mb-1">
@@ -181,19 +181,19 @@
                 $custoTotal = $evento->custo_por_pessoa ? $evento->custo_por_pessoa * $totalInscritos : 0;
                 $saldoEstimado = $receitaTotal - $custoTotal;
             @endphp
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow relative">
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow relative">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
-                            <i class="fas fa-dollar-sign text-purple-600 text-lg"></i>
+                    <h3 class="text-sm font-bold text-gray-800">Valores</h3>
+                    <div class="flex items-center gap-2">
+                        @if($totalInscritos > 0)
+                        <button onclick="toggleValoresDetalhes()" class="text-[#AD8741] hover:text-[#8a6d35] transition-colors">
+                            <i class="fas fa-calculator text-lg"></i>
+                        </button>
+                        @endif
+                        <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                            <i class="fas fa-dollar-sign text-white text-lg"></i>
                         </div>
-                        <h3 class="text-sm font-bold text-gray-800">Valores</h3>
                     </div>
-                    @if($totalInscritos > 0)
-                    <button onclick="toggleValoresDetalhes()" class="text-purple-600 hover:text-purple-800 transition-colors">
-                        <i class="fas fa-calculator text-lg"></i>
-                    </button>
-                    @endif
                 </div>
 
                 @if($evento->valor_ingresso)
@@ -302,12 +302,12 @@
                 if($evento->valor_ingresso || $evento->custo_por_pessoa) $colunasOcupadas++;
                 $colunasDescricao = 6 - $colunasOcupadas;
             @endphp
-            <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-5 hover:shadow-md transition-shadow col-span-1 md:col-span-2 lg:col-span-{{ $colunasDescricao }}">
-                <div class="flex items-center mb-3">
-                    <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">
-                        <i class="fas fa-align-left text-indigo-600 text-lg"></i>
-                    </div>
+            <div class="bg-[#F7F3EC] rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow col-span-1 md:col-span-2 lg:col-span-{{ $colunasDescricao }}">
+                <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Descrição</h3>
+                    <div class="w-10 h-10 bg-[#AD8741] rounded-lg flex items-center justify-center">
+                        <i class="fas fa-align-left text-white text-lg"></i>
+                    </div>
                 </div>
                 <p class="text-sm text-gray-700 leading-snug line-clamp-2" title="{{ $evento->descricao ?: 'Sem descrição' }}">
                     {{ $evento->descricao ?: 'Sem descrição' }}
