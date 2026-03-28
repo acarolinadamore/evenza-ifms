@@ -36,6 +36,7 @@ class UserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role,
+            'organizacao_id' => auth()->user()->organizacao_id,
         ]);
 
         // Attach eventos if role is organizador and eventos are selected

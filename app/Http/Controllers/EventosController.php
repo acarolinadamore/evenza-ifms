@@ -12,16 +12,26 @@ class EventosController extends Controller
     {
         $user = auth()->user();
 
-        if ($user && $user->role === 'administrador') {
+        // SuperAdmin vê todos os eventos de todas as organizações
+        if ($user && $user->isSuperAdmin()) {
             $eventos = Evento::orderBy('data_evento', 'desc')->get();
-        } elseif ($user && $user->role === 'organizador') {
-            // Get eventos assigned to this user, or all eventos if none assigned
-            $eventos = $user->eventos()->orderBy('data_evento', 'desc')->get();
+        }
+        // Admin vê apenas eventos da sua organização
+        elseif ($user && $user->isAdmin()) {
+            $eventos = Evento::where('organizacao_id', $user->organizacao_id)
+                ->orderBy('data_evento', 'desc')->get();
+        }
+        // Organizador vê eventos associados a ele da sua organização
+        elseif ($user && $user->role === 'organizador') {
+            $eventos = $user->eventos()
+                ->where('organizacao_id', $user->organizacao_id)
+                ->orderBy('data_evento', 'desc')->get();
             if ($eventos->isEmpty()) {
-                $eventos = Evento::orderBy('data_evento', 'desc')->get();
+                $eventos = Evento::where('organizacao_id', $user->organizacao_id)
+                    ->orderBy('data_evento', 'desc')->get();
             }
         } else {
-            $eventos = Evento::orderBy('data_evento', 'desc')->get();
+            $eventos = collect();
         }
 
         return view('eventos.index', ['eventos' => $eventos]);
@@ -60,6 +70,7 @@ public function store(Request $request)
     $evento->observacoes = $request->observacoes ?? null;
     $evento->status = $request->status ?? 'rascunho';
     $evento->capacidade = $request->capacidade ?? null;
+    $evento->organizacao_id = auth()->user()->organizacao_id;
     $evento->save();
 
     return redirect('/eventos')->with('sucesso', 'Evento criado com sucesso!');
