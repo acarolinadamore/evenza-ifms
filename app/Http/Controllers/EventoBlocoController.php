@@ -143,12 +143,13 @@ class EventoBlocoController extends Controller
         $conteudo = $request->input('conteudo', []);
 
         // Upload de imagem/logo do hero
-        if ($tipo === 'hero' && $request->hasFile('conteudo.imagem')) {
+        $conteudoFiles = $request->file('conteudo', []);
+        if ($tipo === 'hero' && isset($conteudoFiles['imagem']) && $conteudoFiles['imagem']) {
             // Remove imagem antiga se existir
             if ($bloco && isset($bloco->conteudo['imagem'])) {
                 Storage::disk('public')->delete($bloco->conteudo['imagem']);
             }
-            $conteudo['imagem'] = $request->file('conteudo.imagem')->store('eventos/hero', 'public');
+            $conteudo['imagem'] = $conteudoFiles['imagem']->store('eventos/hero', 'public');
 
             // Inicializa posição padrão se não existir
             if (!isset($conteudo['imagem_posicao'])) {
@@ -161,12 +162,12 @@ class EventoBlocoController extends Controller
         }
 
         // Upload de imagem de fundo do hero
-        if ($tipo === 'hero' && $request->hasFile('conteudo.imagem_fundo')) {
+        if ($tipo === 'hero' && isset($conteudoFiles['imagem_fundo']) && $conteudoFiles['imagem_fundo']) {
             // Remove imagem antiga se existir
             if ($bloco && isset($bloco->conteudo['imagem_fundo'])) {
                 Storage::disk('public')->delete($bloco->conteudo['imagem_fundo']);
             }
-            $conteudo['imagem_fundo'] = $request->file('conteudo.imagem_fundo')->store('eventos/hero', 'public');
+            $conteudo['imagem_fundo'] = $conteudoFiles['imagem_fundo']->store('eventos/hero', 'public');
         } elseif ($tipo === 'hero' && $bloco && isset($bloco->conteudo['imagem_fundo'])) {
             // Preservar imagem antiga se não houver nova
             $conteudo['imagem_fundo'] = $bloco->conteudo['imagem_fundo'];

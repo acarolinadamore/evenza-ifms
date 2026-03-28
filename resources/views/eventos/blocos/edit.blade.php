@@ -145,7 +145,7 @@
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors">
                             <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
                             <p class="text-sm text-gray-600 mb-2">Clique para selecionar ou arraste uma imagem</p>
-                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 5MB</p>
+                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 10MB</p>
                             <input type="file"
                                    name="conteudo[imagem_fundo]"
                                    accept="image/png,image/jpeg,image/jpg"
@@ -432,9 +432,9 @@ function previewHeroImage(event) {
 function previewHeroBackground(event) {
     const file = event.target.files[0];
     if (file) {
-        // Verificar tamanho (5MB)
-        if (file.size > 5 * 1024 * 1024) {
-            alert('A imagem deve ter no máximo 5MB');
+        // Verificar tamanho (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('A imagem deve ter no máximo 10MB');
             event.target.value = '';
             return;
         }
