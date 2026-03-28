@@ -73,7 +73,11 @@
                             </tr>
                             @foreach ($eventos as $evento)
                             <tr class="text-neutral-800 data-row hover:bg-neutral-50" data-status="{{ $evento->status }}">
-                                <td class="px-5 py-4 text-sm whitespace-nowrap align-middle">{{ $evento->nome }}</td>
+                                <td class="px-5 py-4 text-sm whitespace-nowrap align-middle">
+                                    <a href="/eventos/{{ $evento->id }}" class="text-blue-600 hover:underline font-medium">
+                                        {{ $evento->nome }}
+                                    </a>
+                                </td>
                                 <td class="px-5 py-4 text-sm align-middle">
                                     @php
                                         $dataEvento = \Carbon\Carbon::parse($evento->data_evento)->startOfDay();
@@ -148,25 +152,27 @@
                                         <span class="text-sm text-gray-600 font-normal">{{ $inscritos }} inscritos</span>
                                     @endif
                                 </td>
-                                <td class="px-5 py-4 text-sm font-medium text-center whitespace-nowrap sticky right-0 bg-white z-30" style="box-shadow: -4px 0 6px -1px rgba(0, 0, 0, 0.1);">
-                                    <a href="/eventos/{{ $evento->id }}"
-                                       class="inline-flex items-center justify-center w-20 px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-blue-600 rounded-md hover:bg-blue-700 focus:ring-2 focus:ring-offset-2 focus:ring-blue-700 focus:shadow-outline focus:outline-none mr-2">
-                                        Ver
-                                    </a>
-                                    <a href="/eventos/editar/{{ $evento->id }}"
-                                       class="inline-flex items-center justify-center w-20 px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-yellow-500 rounded-md hover:bg-yellow-600 focus:ring-2 focus:ring-offset-2 focus:ring-yellow-600 focus:shadow-outline focus:outline-none mr-2">
-                                        Editar
-                                    </a>
-                                    <form action="/eventos/excluir" method="post" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <input type="hidden" name="id" value="{{ $evento->id }}">
-                                        <button type="submit"
-                                                class="inline-flex items-center justify-center w-20 px-4 py-2 text-sm font-medium tracking-wide text-white transition-colors duration-200 bg-red-600 rounded-md hover:bg-red-700 focus:ring-2 focus:ring-offset-2 focus:ring-red-700 focus:shadow-outline focus:outline-none"
-                                                onclick="return confirm('Deseja excluir este evento?')">
-                                            Excluir
-                                        </button>
-                                    </form>
+                                <td class="px-5 py-4 text-sm font-medium sticky right-0 bg-white z-30" style="box-shadow: -4px 0 6px -1px rgba(0, 0, 0, 0.1);">
+                                    <div class="flex justify-center gap-2">
+                                        <a href="/eventos/{{ $evento->id }}"
+                                           class="text-blue-600 hover:text-blue-800 p-2" title="Visualizar">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="/eventos/editar/{{ $evento->id }}"
+                                           class="text-yellow-600 hover:text-yellow-800 p-2" title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="/eventos/excluir" method="post" class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <input type="hidden" name="id" value="{{ $evento->id }}">
+                                            <button type="submit"
+                                                    class="text-red-600 hover:text-red-800 p-2" title="Excluir"
+                                                    onclick="return confirm('Deseja excluir este evento?')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                             @endforeach

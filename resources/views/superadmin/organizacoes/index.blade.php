@@ -9,7 +9,7 @@
         <p class="text-gray-600 mt-2">Gerenciar todas as organizações do sistema</p>
     </div>
     <a href="{{ route('superadmin.organizacoes.create') }}"
-       class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
+       class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-all inline-flex items-center">
         <i class="fas fa-plus mr-2"></i>
         Nova Organização
     </a>
@@ -71,7 +71,7 @@
                             <i class="fas fa-eye"></i>
                         </a>
                         <a href="{{ route('superadmin.organizacoes.edit', $org->id) }}"
-                           class="text-gray-600 hover:text-gray-800 p-2" title="Editar">
+                           class="text-yellow-600 hover:text-yellow-800 p-2" title="Editar">
                             <i class="fas fa-edit"></i>
                         </a>
                         <form action="{{ route('superadmin.organizacoes.destroy', $org->id) }}" method="POST" class="inline"

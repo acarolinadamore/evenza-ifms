@@ -108,7 +108,7 @@
         <div class="flex justify-between items-center mb-4">
             <h2 class="text-xl font-bold text-gray-800">Usuários ({{ $organizacao->users->count() }})</h2>
             <a href="{{ route('superadmin.organizacoes.users.create', $organizacao->id) }}"
-               class="bg-gradient-to-r from-[#8a6d35] to-[#ad8741] hover:from-[#6d5429] hover:to-[#8a6d35] text-white px-4 py-2 rounded-lg inline-flex items-center">
+               class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg inline-flex items-center">
                 <i class="fas fa-plus mr-2"></i> Adicionar Usuário
             </a>
         </div>
@@ -138,7 +138,7 @@
                         <td class="py-3 px-4">
                             <div class="flex justify-center gap-2">
                                 <a href="{{ route('superadmin.organizacoes.users.edit', [$organizacao->id, $user->id]) }}"
-                                   class="text-blue-600 hover:text-blue-800 p-2" title="Editar">
+                                   class="text-yellow-600 hover:text-yellow-800 p-2" title="Editar">
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <form action="{{ route('superadmin.organizacoes.users.destroy', [$organizacao->id, $user->id]) }}" method="POST" class="inline"
