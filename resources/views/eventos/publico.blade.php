@@ -299,20 +299,26 @@
 
         @elseif($bloco->tipo === 'mapa')
             @if($bloco->conteudo && isset($bloco->conteudo['iframe']))
-            <section class="bloco-secao bg-gray-50" data-bloco-id="{{ $bloco->id }}">
+            <section class="bloco-secao bg-gray-50 py-12" data-bloco-id="{{ $bloco->id }}">
                 <div class="bloco-handle">
                     <i class="fas fa-grip-vertical"></i>
                     <span>Arrastar</span>
                 </div>
-                <div class="py-12 container mx-auto px-4">
-                    <h2 class="text-4xl font-bold text-principal mb-8 text-center">Localização</h2>
+                <div class="container mx-auto px-4 mb-8">
+                    <h2 class="text-4xl font-bold text-principal text-center">Localização</h2>
                 </div>
-                <div class="w-full">
-                    <div class="aspect-video overflow-hidden">
-                        {!! $bloco->conteudo['iframe'] !!}
-                    </div>
+                <div class="w-full h-96">
+                    {!! $bloco->conteudo['iframe'] !!}
                 </div>
             </section>
+            <style>
+                /* Força o iframe do mapa a ocupar 100% */
+                section[data-bloco-id="{{ $bloco->id }}"] iframe {
+                    width: 100% !important;
+                    height: 100% !important;
+                    border: 0;
+                }
+            </style>
             @endif
 
         @elseif($bloco->tipo === 'galeria')
