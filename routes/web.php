@@ -87,6 +87,26 @@ Route::middleware('auth')->group(function () {
     Route::post('/compartilhamento/gerar-link', [CompartilhamentoController::class, 'gerarLink'])->name('compartilhamento.gerar-link');
 });
 
+// Super Admin routes - protected by superadmin middleware
+Route::middleware(['auth', 'superadmin'])->prefix('superadmin')->name('superadmin.')->group(function () {
+    Route::get('/dashboard', [\App\Http\Controllers\Superadmin\DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/organizacoes', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'index'])->name('organizacoes.index');
+    Route::get('/organizacoes/nova', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'create'])->name('organizacoes.create');
+    Route::post('/organizacoes', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'store'])->name('organizacoes.store');
+    Route::get('/organizacoes/{id}', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'show'])->name('organizacoes.show');
+    Route::get('/organizacoes/{id}/editar', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'edit'])->name('organizacoes.edit');
+    Route::put('/organizacoes/{id}', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'update'])->name('organizacoes.update');
+    Route::delete('/organizacoes/{id}', [\App\Http\Controllers\Superadmin\OrganizacaoController::class, 'destroy'])->name('organizacoes.destroy');
+
+    // Gerenciamento de usuários das organizações
+    Route::get('/organizacoes/{organizacao_id}/users/novo', [\App\Http\Controllers\Superadmin\OrganizacaoUserController::class, 'create'])->name('organizacoes.users.create');
+    Route::post('/organizacoes/{organizacao_id}/users', [\App\Http\Controllers\Superadmin\OrganizacaoUserController::class, 'store'])->name('organizacoes.users.store');
+    Route::get('/organizacoes/{organizacao_id}/users/{user_id}/editar', [\App\Http\Controllers\Superadmin\OrganizacaoUserController::class, 'edit'])->name('organizacoes.users.edit');
+    Route::put('/organizacoes/{organizacao_id}/users/{user_id}', [\App\Http\Controllers\Superadmin\OrganizacaoUserController::class, 'update'])->name('organizacoes.users.update');
+    Route::delete('/organizacoes/{organizacao_id}/users/{user_id}', [\App\Http\Controllers\Superadmin\OrganizacaoUserController::class, 'destroy'])->name('organizacoes.users.destroy');
+});
+
 // Admin routes - protected by admin middleware
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/users', [UserController::class, 'index'])->name('users.index');
