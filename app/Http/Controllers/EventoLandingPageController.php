@@ -47,13 +47,15 @@ class EventoLandingPageController extends Controller
             'landing_page_ativa' => 'boolean',
             'slug' => 'required|string|max:255|regex:/^[a-z0-9-]+$/|unique:eventos,slug,' . $evento->id,
             'cor_principal' => 'required|string|max:7',
-            'cor_destaque' => 'required|string|max:7'
+            'cor_destaque' => 'required|string|max:7',
+            'whatsapp_contato' => 'nullable|string|max:11|regex:/^[0-9]{10,11}$/'
         ]);
 
         // Atualiza o evento
         $evento->update([
             'landing_page_ativa' => $request->boolean('landing_page_ativa'),
-            'slug' => $request->input('slug')
+            'slug' => $request->input('slug'),
+            'whatsapp_oficial' => $request->input('whatsapp_contato')
         ]);
 
         // Busca ou cria o tema

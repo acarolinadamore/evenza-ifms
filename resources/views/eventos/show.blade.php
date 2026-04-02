@@ -56,8 +56,8 @@
             <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Data</h3>
-                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                        <i class="fas fa-calendar-alt text-[#AD8741] text-xl"></i>
+                    <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-calendar-alt text-[#AD8741] text-lg"></i>
                     </div>
                 </div>
                 @if($evento->data_evento)
@@ -100,8 +100,8 @@
             <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Hora</h3>
-                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                        <i class="fas fa-clock text-[#AD8741] text-xl"></i>
+                    <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-clock text-[#AD8741] text-lg"></i>
                     </div>
                 </div>
                 <div class="text-base font-normal text-gray-900">
@@ -114,8 +114,8 @@
             <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Local</h3>
-                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                        <i class="fas fa-map-marker-alt text-[#AD8741] text-xl"></i>
+                    <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-map-marker-alt text-[#AD8741] text-lg"></i>
                     </div>
                 </div>
                 @if($evento->local)
@@ -142,8 +142,8 @@
             <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Participantes</h3>
-                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                        <i class="fas fa-users text-[#AD8741] text-xl"></i>
+                    <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-users text-[#AD8741] text-lg"></i>
                     </div>
                 </div>
                 @if($evento->capacidade)
@@ -190,8 +190,8 @@
                             <i class="fas fa-calculator text-lg"></i>
                         </button>
                         @endif
-                        <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                            <i class="fas fa-dollar-sign text-[#AD8741] text-xl"></i>
+                        <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-dollar-sign text-[#AD8741] text-lg"></i>
                         </div>
                     </div>
                 </div>
@@ -305,8 +305,8 @@
             <div class="bg-white rounded-lg shadow-sm p-5 hover:shadow-md transition-shadow col-span-1 md:col-span-2 lg:col-span-{{ $colunasDescricao }}">
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="text-sm font-bold text-gray-800">Descrição</h3>
-                    <div class="w-16 h-16 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center">
-                        <i class="fas fa-align-left text-[#AD8741] text-xl"></i>
+                    <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-align-left text-[#AD8741] text-lg"></i>
                     </div>
                 </div>
                 <p class="text-sm text-gray-700 leading-snug line-clamp-2" title="{{ $evento->descricao ?: 'Sem descrição' }}">
@@ -317,12 +317,12 @@
 
         <!-- Bloco Observações -->
         @if($evento->observacoes)
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
-            <div class="flex items-center mb-3">
-                <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mr-3">
-                    <i class="fas fa-info-circle text-gray-600 text-lg"></i>
+        <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-gray-800">Observações</h3>
+                <div class="w-12 h-12 bg-[#AD8741] bg-opacity-10 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-sticky-note text-[#AD8741] text-lg"></i>
                 </div>
-                <h3 class="text-lg font-bold text-gray-800">Observações</h3>
             </div>
             <p class="text-sm text-gray-700 leading-relaxed whitespace-pre-line">{{ $evento->observacoes }}</p>
         </div>

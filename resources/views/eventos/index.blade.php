@@ -12,9 +12,9 @@
     </div>
 
     <div class="flex flex-col">
-        <div class="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-            <div class="inline-block min-w-full py-2 align-middle">
-                <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+        <div class="overflow-x-auto">
+            <div class="inline-block min-w-full">
+                <div class="overflow-hidden border rounded-lg">
                     <table class="min-w-full" style="table-layout: auto;">
                         <thead class="bg-neutral-50">
                             <tr class="text-neutral-500">
@@ -102,15 +102,32 @@
                                     @endif
                                 </td>
                                 <td class="px-5 py-4 text-sm align-middle">
-                                    <div class="break-words">
-                                        @if($evento->local && $evento->endereco)
-                                            {{ $evento->local }} - {{ $evento->endereco }}
-                                        @elseif($evento->local)
-                                            {{ $evento->local }}
-                                        @elseif($evento->endereco)
-                                            {{ $evento->endereco }}
-                                        @endif
-                                    </div>
+                                    @php
+                                        $textoLocal = '';
+                                        if($evento->local && $evento->endereco) {
+                                            $textoLocal = $evento->local . ' - ' . $evento->endereco;
+                                        } elseif($evento->local) {
+                                            $textoLocal = $evento->local;
+                                        } elseif($evento->endereco) {
+                                            $textoLocal = $evento->endereco;
+                                        }
+                                    @endphp
+                                    @if($textoLocal)
+                                        <div class="flex items-start gap-2">
+                                            <div class="flex-1 min-w-0">
+                                                <div class="line-clamp-2 text-gray-700">
+                                                    {{ $textoLocal }}
+                                                </div>
+                                            </div>
+                                            @if(strlen($textoLocal) > 50)
+                                            <button onclick="mostrarEnderecoModal('{{ addslashes($evento->nome) }}', '{{ addslashes($evento->local ?? '') }}', '{{ addslashes($evento->endereco ?? '') }}')"
+                                                    class="flex-shrink-0 text-blue-600 hover:text-blue-800 p-1 rounded hover:bg-blue-50 transition-colors"
+                                                    title="Ver endereço completo">
+                                                <i class="fas fa-expand-alt text-xs"></i>
+                                            </button>
+                                            @endif
+                                        </div>
+                                    @endif
                                 </td>
                                 <td class="px-5 py-4 text-sm whitespace-nowrap align-middle">
                                     @if($evento->status == 'rascunho')
@@ -189,7 +206,190 @@
     </div>
 </div>
 
+<!-- Modal de Endereço Completo -->
+<div id="enderecoModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4" onclick="fecharEnderecoModal(event)">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full" onclick="event.stopPropagation()">
+        <!-- Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-full">
+                    <i class="fas fa-map-marker-alt text-blue-600"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-900" id="modalEventoNome">Localização do Evento</h3>
+                    <p class="text-xs text-gray-500">Detalhes completos</p>
+                </div>
+            </div>
+            <button onclick="fecharEnderecoModal()" class="text-gray-400 hover:text-gray-600 transition-colors p-1">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <div class="px-6 py-4 space-y-4">
+            <!-- Local -->
+            <div id="modalLocalContainer" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    <i class="fas fa-building mr-2 text-gray-400"></i>Local
+                </label>
+                <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-900" id="modalLocal"></p>
+                </div>
+            </div>
+
+            <!-- Endereço -->
+            <div id="modalEnderecoContainer" class="hidden">
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    <i class="fas fa-map-marked-alt mr-2 text-gray-400"></i>Endereço
+                </label>
+                <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <p class="text-sm text-gray-900" id="modalEndereco"></p>
+                </div>
+            </div>
+
+            <!-- Botão de copiar -->
+            <div class="flex items-center gap-2 pt-2">
+                <button onclick="copiarEndereco()"
+                        class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                    <i class="fas fa-copy mr-2"></i>Copiar endereço
+                </button>
+                <button onclick="abrirMapa()"
+                        class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition-colors">
+                    <i class="fas fa-map mr-2"></i>Abrir no Google Maps
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-200 rounded-b-lg">
+            <button onclick="fecharEnderecoModal()"
+                    class="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 transition-colors">
+                Fechar
+            </button>
+        </div>
+    </div>
+</div>
+
 <script>
+// Variáveis globais para o modal de endereço
+let enderecoAtual = {
+    evento: '',
+    local: '',
+    endereco: ''
+};
+
+// Funções do Modal de Endereço
+function mostrarEnderecoModal(nomeEvento, local, endereco) {
+    const modal = document.getElementById('enderecoModal');
+    const modalEventoNome = document.getElementById('modalEventoNome');
+    const modalLocal = document.getElementById('modalLocal');
+    const modalEndereco = document.getElementById('modalEndereco');
+    const modalLocalContainer = document.getElementById('modalLocalContainer');
+    const modalEnderecoContainer = document.getElementById('modalEnderecoContainer');
+
+    // Armazenar dados atuais
+    enderecoAtual = { evento: nomeEvento, local: local, endereco: endereco };
+
+    // Preencher modal
+    modalEventoNome.textContent = nomeEvento;
+
+    // Mostrar/ocultar seções baseado no que tem conteúdo
+    if (local) {
+        modalLocal.textContent = local;
+        modalLocalContainer.classList.remove('hidden');
+    } else {
+        modalLocalContainer.classList.add('hidden');
+    }
+
+    if (endereco) {
+        modalEndereco.textContent = endereco;
+        modalEnderecoContainer.classList.remove('hidden');
+    } else {
+        modalEnderecoContainer.classList.add('hidden');
+    }
+
+    // Mostrar modal
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function fecharEnderecoModal(event) {
+    // Se o evento for passado e não for clique no backdrop, não fechar
+    if (event && event.target !== event.currentTarget) {
+        return;
+    }
+
+    const modal = document.getElementById('enderecoModal');
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+}
+
+function copiarEndereco() {
+    let textoParaCopiar = '';
+
+    if (enderecoAtual.local) {
+        textoParaCopiar += enderecoAtual.local;
+    }
+
+    if (enderecoAtual.endereco) {
+        if (textoParaCopiar) textoParaCopiar += '\n';
+        textoParaCopiar += enderecoAtual.endereco;
+    }
+
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(textoParaCopiar).then(() => {
+            // Feedback visual
+            const btn = event.target.closest('button');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check mr-2"></i>Copiado!';
+            btn.classList.add('bg-green-50', 'border-green-300', 'text-green-700');
+
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove('bg-green-50', 'border-green-300', 'text-green-700');
+            }, 2000);
+        }).catch(err => {
+            alert('Erro ao copiar: ' + err);
+        });
+    } else {
+        // Fallback para navegadores antigos
+        const textarea = document.createElement('textarea');
+        textarea.value = textoParaCopiar;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        alert('Endereço copiado!');
+    }
+}
+
+function abrirMapa() {
+    let query = '';
+
+    if (enderecoAtual.local) {
+        query = enderecoAtual.local;
+    }
+
+    if (enderecoAtual.endereco) {
+        if (query) query += ', ';
+        query += enderecoAtual.endereco;
+    }
+
+    if (query) {
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        window.open(url, '_blank');
+    }
+}
+
+// Fechar modal com tecla ESC
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        fecharEnderecoModal();
+    }
+});
+
 let sortDirections = [0, 0]; // 0 = não ordenado, 1 = crescente, -1 = decrescente
 
 function sortTable(columnIndex) {

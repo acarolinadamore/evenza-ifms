@@ -240,7 +240,14 @@
             </section>
 
         @elseif($bloco->tipo === 'descricao')
-            <section class="bloco-secao py-16 bg-white" data-bloco-id="{{ $bloco->id }}">
+            @php
+                $corFundo = $bloco->conteudo['cor_fundo'] ?? '#FFFFFF';
+                $corTitulo = $bloco->conteudo['cor_titulo'] ?? '#1F2937';
+                $corTexto = $bloco->conteudo['cor_texto'] ?? '#374151';
+                $alinhamentoTitulo = $bloco->conteudo['alinhamento_titulo'] ?? 'left';
+                $alinhamentoTexto = $bloco->conteudo['alinhamento_texto'] ?? 'left';
+            @endphp
+            <section class="bloco-secao py-16" data-bloco-id="{{ $bloco->id }}" style="background-color: {{ $corFundo }};">
                 <div class="bloco-handle">
                     <i class="fas fa-grip-vertical"></i>
                     <span>Arrastar</span>
@@ -248,11 +255,15 @@
                 <div class="container mx-auto px-4">
                     <div class="max-w-4xl mx-auto">
                         @if($bloco->conteudo && isset($bloco->conteudo['titulo']))
-                        <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">{{ $bloco->conteudo['titulo'] }}</h2>
+                        <h2 class="text-4xl font-bold mb-8 {{ $alinhamentoTitulo === 'center' ? 'text-center' : 'text-left' }}"
+                            style="color: {{ $corTitulo }};">
+                            {{ $bloco->conteudo['titulo'] }}
+                        </h2>
                         @endif
 
                         @if($bloco->conteudo && isset($bloco->conteudo['texto']))
-                        <div class="prose max-w-none text-gray-700 text-lg leading-relaxed">
+                        <div class="prose max-w-none text-lg leading-relaxed {{ $alinhamentoTexto === 'center' ? 'text-center' : 'text-left' }}"
+                             style="color: {{ $corTexto }};">
                             {!! nl2br(e($bloco->conteudo['texto'])) !!}
                         </div>
                         @endif
@@ -503,14 +514,20 @@
     </div>
     <!-- Fim do Container de Blocos -->
 
-    <!-- Botão de Compartilhamento WhatsApp -->
+    <!-- Botão do WhatsApp -->
+    @if($evento->whatsapp_oficial)
     <div class="fixed bottom-6 right-6 z-50">
-        <a href="https://web.whatsapp.com/send?text={{ urlencode('Confira este evento: ' . url('/' . $evento->slug)) }}"
+        <a href="https://wa.me/55{{ preg_replace('/[^0-9]/', '', $evento->whatsapp_oficial) }}"
            target="_blank"
-           class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors">
+           class="bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-green-600 transition-colors group"
+           title="Fale conosco no WhatsApp">
             <i class="fab fa-whatsapp text-2xl"></i>
+            <span class="absolute right-16 bg-gray-900 text-white text-xs px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                Fale conosco
+            </span>
         </a>
     </div>
+    @endif
 
     <!-- Footer -->
     <footer class="bg-principal text-white py-4">

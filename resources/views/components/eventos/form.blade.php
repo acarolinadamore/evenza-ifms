@@ -48,15 +48,15 @@
 
     <div x-data="{
         datePickerOpen: false,
-        datePickerValue: '@isset($evento->data_evento){{ date('M d, Y', strtotime($evento->data_evento)) }}@endisset',
+        datePickerValue: '@isset($evento->data_evento){{ date('d/m/Y', strtotime($evento->data_evento)) }}@endisset',
         datePickerValueForInput: '@isset($evento->data_evento){{ $evento->data_evento }}@endisset',
-        datePickerFormat: 'M d, Y',
+        datePickerFormat: 'dd/mm/yyyy',
         datePickerMonth: '',
         datePickerYear: '',
         datePickerDay: '',
         datePickerDaysInMonth: [],
         datePickerBlankDaysInMonth: [],
-        datePickerMonthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        datePickerMonthNames: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
         datePickerDays: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
         datePickerDayClicked(day) {
             let selectedDate = new Date(this.datePickerYear, this.datePickerMonth, day);
@@ -108,9 +108,9 @@
         },
         datePickerFormatDate(date) {
             let formattedDate = ('0' + date.getDate()).slice(-2);
-            let formattedMonthShortName = this.datePickerMonthNames[date.getMonth()].substring(0, 3);
+            let formattedMonth = ('0' + (date.getMonth() + 1)).slice(-2);
             let formattedYear = date.getFullYear();
-            return `${formattedMonthShortName} ${formattedDate}, ${formattedYear}`;
+            return `${formattedDate}/${formattedMonth}/${formattedYear}`;
         },
         datePickerFormatDateForInput(date) {
             let formattedDate = ('0' + date.getDate()).slice(-2);
@@ -245,18 +245,51 @@
                placeholder="">
     </div>
 
-    <div>
+    <div x-data="enderecoAutocomplete()" class="relative">
         <label for="endereco" class="block text-sm font-medium text-gray-700 mb-2">
             Endereço <span class="text-gray-400 font-normal">(opcional)</span>
         </label>
         <input type="text"
                @isset($evento->endereco) value="{{ $evento->endereco }}" @endisset
                id="endereco" name="endereco"
+               x-model="query"
+               @input.debounce.300ms="buscarEnderecos()"
+               @focus="mostrarSugestoes = true"
+               @keydown.arrow-down.prevent="navegarSugestoes(1)"
+               @keydown.arrow-up.prevent="navegarSugestoes(-1)"
+               @keydown.enter.prevent="selecionarAtual()"
+               @keydown.escape="mostrarSugestoes = false"
                class="flex w-full h-10 px-3 py-2 text-sm bg-white border rounded-md border-neutral-300 ring-offset-background placeholder:text-neutral-500 focus:border-neutral-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neutral-400 disabled:cursor-not-allowed disabled:opacity-50"
-               placeholder=""
+               placeholder="Digite para buscar endereços..."
                autocomplete="off">
+
+        <!-- Sugestões de endereço -->
+        <div x-show="mostrarSugestoes && sugestoes.length > 0"
+             x-transition
+             @click.away="mostrarSugestoes = false"
+             class="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-60 overflow-auto">
+            <template x-for="(sugestao, index) in sugestoes" :key="index">
+                <div @click="selecionarSugestao(sugestao)"
+                     :class="{'bg-gray-100': index === indiceSelecionado}"
+                     class="px-4 py-2 cursor-pointer hover:bg-gray-100 border-b border-gray-100 last:border-b-0">
+                    <div class="flex items-start">
+                        <i class="fas fa-map-marker-alt text-gray-400 mt-1 mr-2"></i>
+                        <div class="flex-1">
+                            <div class="text-sm font-medium text-gray-900" x-text="sugestao.name || sugestao.display_name.split(',')[0]"></div>
+                            <div class="text-xs text-gray-500" x-text="sugestao.display_name"></div>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- Loading indicator -->
+        <div x-show="carregando" class="absolute right-3 top-9">
+            <i class="fas fa-spinner fa-spin text-gray-400"></i>
+        </div>
+
         <p class="text-xs text-gray-500 mt-1">
-            <i class="fas fa-info-circle mr-1"></i>Digite o endereço completo ou nome do estabelecimento
+            <i class="fas fa-info-circle mr-1"></i>Digite o endereço e selecione da lista (powered by OpenStreetMap)
         </p>
     </div>
 
@@ -364,78 +397,149 @@
 </form>
 
 <script>
-    // Google Places Autocomplete
-    console.log('Autocomplete script loaded');
+    // Autocomplete de endereço usando OpenStreetMap Nominatim (100% gratuito)
+    function enderecoAutocomplete() {
+        return {
+            query: @isset($evento->endereco) '{{ $evento->endereco }}' @else '' @endisset,
+            sugestoes: [],
+            mostrarSugestoes: false,
+            carregando: false,
+            indiceSelecionado: -1,
 
-    function initEventoAutocomplete() {
-        console.log('Initializing autocomplete...');
+            async buscarEnderecos() {
+                if (this.query.length < 3) {
+                    this.sugestoes = [];
+                    this.mostrarSugestoes = false;
+                    return;
+                }
 
-        const enderecoInput = document.getElementById('endereco');
-        const localInput = document.getElementById('local');
+                this.carregando = true;
 
-        console.log('Endereco input:', enderecoInput);
-        console.log('Local input:', localInput);
+                try {
+                    // Usando Nominatim API do OpenStreetMap (gratuito, sem necessidade de chave)
+                    const response = await fetch(
+                        `https://nominatim.openstreetmap.org/search?` +
+                        `format=json&` +
+                        `q=${encodeURIComponent(this.query)}&` +
+                        `countrycodes=br&` +
+                        `limit=5&` +
+                        `addressdetails=1`,
+                        {
+                            headers: {
+                                'Accept-Language': 'pt-BR,pt'
+                            }
+                        }
+                    );
 
-        if (typeof google !== 'undefined' && google.maps && google.maps.places) {
-            console.log('Google Maps API loaded successfully');
-
-            try {
-                // Initialize autocomplete for endereco field
-                const autocomplete = new google.maps.places.Autocomplete(enderecoInput, {
-                    componentRestrictions: { country: 'br' },
-                    fields: ['formatted_address', 'name', 'geometry']
-                });
-                console.log('Endereco autocomplete initialized');
-
-                autocomplete.addListener('place_changed', function() {
-                    const place = autocomplete.getPlace();
-                    console.log('Place selected for endereco:', place);
-
-                    if (place.formatted_address) {
-                        enderecoInput.value = place.formatted_address;
+                    if (!response.ok) {
+                        throw new Error('Erro ao buscar endereços');
                     }
-                    if (place.name && !localInput.value) {
-                        localInput.value = place.name;
+
+                    const data = await response.json();
+                    this.sugestoes = data;
+                    this.mostrarSugestoes = data.length > 0;
+                    this.indiceSelecionado = -1;
+                } catch (error) {
+                    console.error('Erro ao buscar endereços:', error);
+                    this.sugestoes = [];
+                    this.mostrarSugestoes = false;
+                } finally {
+                    this.carregando = false;
+                }
+            },
+
+            selecionarSugestao(sugestao) {
+                // Simplificar o endereço - remover partes desnecessárias
+                let enderecoSimplificado = this.simplificarEndereco(sugestao);
+
+                this.query = enderecoSimplificado;
+                this.mostrarSugestoes = false;
+                this.indiceSelecionado = -1;
+
+                // Tentar preencher o campo "local" se houver um nome específico
+                const localInput = document.getElementById('local');
+                if (sugestao.name && !localInput.value) {
+                    // Apenas se o nome não for um número (endereço)
+                    if (isNaN(sugestao.name)) {
+                        localInput.value = sugestao.name;
+                    }
+                }
+            },
+
+            simplificarEndereco(sugestao) {
+                // Se tiver address details, usar para montar endereço mais limpo
+                if (sugestao.address) {
+                    const addr = sugestao.address;
+                    let partes = [];
+
+                    // Nome do lugar (se não for número)
+                    if (sugestao.name && isNaN(sugestao.name)) {
+                        partes.push(sugestao.name);
+                    }
+
+                    // Rua/Avenida
+                    if (addr.road) {
+                        let rua = addr.road;
+                        if (addr.house_number) {
+                            rua += ', ' + addr.house_number;
+                        }
+                        partes.push(rua);
+                    }
+
+                    // Bairro
+                    if (addr.suburb || addr.neighbourhood) {
+                        partes.push(addr.suburb || addr.neighbourhood);
+                    }
+
+                    // Cidade
+                    if (addr.city || addr.town || addr.village) {
+                        partes.push(addr.city || addr.town || addr.village);
+                    }
+
+                    // Estado
+                    if (addr.state) {
+                        partes.push(addr.state);
+                    }
+
+                    // CEP (se tiver)
+                    if (addr.postcode) {
+                        partes.push('CEP: ' + addr.postcode);
+                    }
+
+                    return partes.join(' - ');
+                }
+
+                // Fallback: pegar apenas as primeiras 4 partes do display_name
+                const partes = sugestao.display_name.split(',').slice(0, 4);
+                return partes.join(',');
+            },
+
+            navegarSugestoes(direcao) {
+                if (this.sugestoes.length === 0) return;
+
+                this.indiceSelecionado += direcao;
+
+                if (this.indiceSelecionado < 0) {
+                    this.indiceSelecionado = this.sugestoes.length - 1;
+                } else if (this.indiceSelecionado >= this.sugestoes.length) {
+                    this.indiceSelecionado = 0;
+                }
+
+                // Scroll automático para o item selecionado
+                this.$nextTick(() => {
+                    const elemento = this.$el.querySelector('.bg-gray-100');
+                    if (elemento) {
+                        elemento.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
                     }
                 });
+            },
 
-                // Initialize autocomplete for local field (for establishment names)
-                const localAutocomplete = new google.maps.places.Autocomplete(localInput, {
-                    componentRestrictions: { country: 'br' },
-                    types: ['establishment'],
-                    fields: ['name', 'formatted_address', 'geometry']
-                });
-                console.log('Local autocomplete initialized');
-
-                localAutocomplete.addListener('place_changed', function() {
-                    const place = localAutocomplete.getPlace();
-                    console.log('Place selected for local:', place);
-
-                    if (place.name) {
-                        localInput.value = place.name;
-                    }
-                    if (place.formatted_address && !enderecoInput.value) {
-                        enderecoInput.value = place.formatted_address;
-                    }
-                });
-            } catch (error) {
-                console.error('Error initializing autocomplete:', error);
+            selecionarAtual() {
+                if (this.indiceSelecionado >= 0 && this.indiceSelecionado < this.sugestoes.length) {
+                    this.selecionarSugestao(this.sugestoes[this.indiceSelecionado]);
+                }
             }
-        } else {
-            console.warn('Google Maps API not loaded yet. Retrying in 500ms...');
-            setTimeout(initEventoAutocomplete, 500);
         }
-    }
-
-    // Initialize when page is ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded, initializing autocomplete');
-            initEventoAutocomplete();
-        });
-    } else {
-        console.log('DOM already loaded, initializing autocomplete now');
-        initEventoAutocomplete();
     }
 </script>
 

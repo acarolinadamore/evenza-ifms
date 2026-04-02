@@ -104,7 +104,7 @@
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors">
                             <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
                             <p class="text-sm text-gray-600 mb-2">Clique para selecionar ou arraste uma imagem</p>
-                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 3MB</p>
+                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 10MB</p>
                             <input type="file"
                                    name="conteudo[imagem]"
                                    accept="image/png,image/jpeg,image/jpg"
@@ -174,13 +174,124 @@
                                placeholder="Ex: Sobre o Evento"
                                class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                     </div>
-                    <div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Alinhamento do Título
+                        </label>
+                        <div class="flex gap-3">
+                            <label class="flex items-center px-4 py-3 border-2 rounded-lg cursor-pointer transition-colors hover:border-blue-300 {{ ($bloco->conteudo['alinhamento_titulo'] ?? 'left') === 'left' ? 'border-blue-500 bg-blue-50' : 'border-gray-300' }}">
+                                <input type="radio" name="conteudo[alinhamento_titulo]" value="left"
+                                       {{ ($bloco->conteudo['alinhamento_titulo'] ?? 'left') === 'left' ? 'checked' : '' }}
+                                       class="w-4 h-4 text-blue-600">
+                                <i class="fas fa-align-left ml-2 mr-2 text-gray-600"></i>
+                                <span class="text-sm font-medium text-gray-700">Esquerda</span>
+                            </label>
+                            <label class="flex items-center px-4 py-3 border-2 rounded-lg cursor-pointer transition-colors hover:border-blue-300 {{ ($bloco->conteudo['alinhamento_titulo'] ?? 'left') === 'center' ? 'border-blue-500 bg-blue-50' : 'border-gray-300' }}">
+                                <input type="radio" name="conteudo[alinhamento_titulo]" value="center"
+                                       {{ ($bloco->conteudo['alinhamento_titulo'] ?? 'left') === 'center' ? 'checked' : '' }}
+                                       class="w-4 h-4 text-blue-600">
+                                <i class="fas fa-align-center ml-2 mr-2 text-gray-600"></i>
+                                <span class="text-sm font-medium text-gray-700">Centralizado</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Cor do Título
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <input type="color" name="conteudo[cor_titulo]"
+                                   value="{{ $bloco->conteudo['cor_titulo'] ?? '#000000' }}"
+                                   class="h-12 w-20 border border-gray-300 rounded-lg cursor-pointer">
+                            <input type="text" name="conteudo[cor_titulo_hex]"
+                                   value="{{ $bloco->conteudo['cor_titulo'] ?? '#000000' }}"
+                                   maxlength="7"
+                                   placeholder="#000000"
+                                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
+                                   oninput="syncColorPicker(this, 'conteudo[cor_titulo]')">
+                            <button type="button" onclick="resetColor('conteudo[cor_titulo]', '#000000')"
+                                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm">
+                                Resetar
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Escolha a cor do título ou digite o código hexadecimal</p>
+                    </div>
+
+                    <div class="mb-4">
                         <label class="block text-sm font-medium text-gray-700 mb-2">
                             Texto
                         </label>
                         <textarea name="conteudo[texto]" rows="6"
                                   placeholder="Descreva o evento..."
                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">{{ $bloco->conteudo['texto'] ?? '' }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Alinhamento do Texto
+                        </label>
+                        <div class="flex gap-3">
+                            <label class="flex items-center px-4 py-3 border-2 rounded-lg cursor-pointer transition-colors hover:border-blue-300 {{ ($bloco->conteudo['alinhamento_texto'] ?? 'left') === 'left' ? 'border-blue-500 bg-blue-50' : 'border-gray-300' }}">
+                                <input type="radio" name="conteudo[alinhamento_texto]" value="left"
+                                       {{ ($bloco->conteudo['alinhamento_texto'] ?? 'left') === 'left' ? 'checked' : '' }}
+                                       class="w-4 h-4 text-blue-600">
+                                <i class="fas fa-align-left ml-2 mr-2 text-gray-600"></i>
+                                <span class="text-sm font-medium text-gray-700">Esquerda</span>
+                            </label>
+                            <label class="flex items-center px-4 py-3 border-2 rounded-lg cursor-pointer transition-colors hover:border-blue-300 {{ ($bloco->conteudo['alinhamento_texto'] ?? 'left') === 'center' ? 'border-blue-500 bg-blue-50' : 'border-gray-300' }}">
+                                <input type="radio" name="conteudo[alinhamento_texto]" value="center"
+                                       {{ ($bloco->conteudo['alinhamento_texto'] ?? 'left') === 'center' ? 'checked' : '' }}
+                                       class="w-4 h-4 text-blue-600">
+                                <i class="fas fa-align-center ml-2 mr-2 text-gray-600"></i>
+                                <span class="text-sm font-medium text-gray-700">Centralizado</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Cor do Texto
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <input type="color" name="conteudo[cor_texto]"
+                                   value="{{ $bloco->conteudo['cor_texto'] ?? '#374151' }}"
+                                   class="h-12 w-20 border border-gray-300 rounded-lg cursor-pointer">
+                            <input type="text" name="conteudo[cor_texto_hex]"
+                                   value="{{ $bloco->conteudo['cor_texto'] ?? '#374151' }}"
+                                   maxlength="7"
+                                   placeholder="#374151"
+                                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
+                                   oninput="syncColorPicker(this, 'conteudo[cor_texto]')">
+                            <button type="button" onclick="resetColor('conteudo[cor_texto]', '#374151')"
+                                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm">
+                                Resetar
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Escolha a cor do texto ou digite o código hexadecimal</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Cor de Fundo do Container
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <input type="color" name="conteudo[cor_fundo]"
+                                   value="{{ $bloco->conteudo['cor_fundo'] ?? '#FFFFFF' }}"
+                                   class="h-12 w-20 border border-gray-300 rounded-lg cursor-pointer">
+                            <input type="text" name="conteudo[cor_fundo_hex]"
+                                   value="{{ $bloco->conteudo['cor_fundo'] ?? '#FFFFFF' }}"
+                                   maxlength="7"
+                                   placeholder="#FFFFFF"
+                                   class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono"
+                                   oninput="syncColorPicker(this, 'conteudo[cor_fundo]')">
+                            <button type="button" onclick="resetColor('conteudo[cor_fundo]', '#FFFFFF')"
+                                    class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm">
+                                Resetar
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Escolha a cor de fundo ou digite o código hexadecimal (ex: #FFFFFF para branco)</p>
                     </div>
 
                 @elseif($bloco->tipo === 'mapa')
@@ -285,7 +396,7 @@
                         <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors">
                             <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
                             <p class="text-sm text-gray-600 mb-2">Clique para selecionar ou arraste uma imagem</p>
-                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 5MB</p>
+                            <p class="text-xs text-gray-500 mb-4">PNG, JPG, JPEG até 10MB</p>
                             <input type="file"
                                    name="conteudo[imagens][]"
                                    accept="image/png,image/jpeg,image/jpg"
@@ -330,6 +441,60 @@
 </div>
 
 <script>
+// Sincronizar color picker com input de texto
+function syncColorPicker(input, colorInputName) {
+    const colorValue = input.value;
+    // Validar formato hexadecimal
+    if (/^#[0-9A-F]{6}$/i.test(colorValue)) {
+        const colorInput = document.querySelector(`input[name="${colorInputName}"]`);
+        if (colorInput) {
+            colorInput.value = colorValue;
+        }
+    }
+}
+
+// Atualizar input de texto quando color picker muda
+document.addEventListener('DOMContentLoaded', function() {
+    const colorInputs = document.querySelectorAll('input[type="color"]');
+    colorInputs.forEach(colorInput => {
+        colorInput.addEventListener('input', function() {
+            const hexInputName = this.name + '_hex';
+            const hexInput = document.querySelector(`input[name="${hexInputName}"]`);
+            if (hexInput) {
+                hexInput.value = this.value.toUpperCase();
+            }
+        });
+    });
+
+    // Adicionar evento de mudança nos radio buttons para atualizar estilos
+    const radioButtons = document.querySelectorAll('input[type="radio"]');
+    radioButtons.forEach(radio => {
+        radio.addEventListener('change', function() {
+            const labels = this.closest('.flex').querySelectorAll('label');
+            labels.forEach(label => {
+                label.classList.remove('border-blue-500', 'bg-blue-50');
+                label.classList.add('border-gray-300');
+            });
+            this.closest('label').classList.remove('border-gray-300');
+            this.closest('label').classList.add('border-blue-500', 'bg-blue-50');
+        });
+    });
+});
+
+// Resetar cor para valor padrão
+function resetColor(colorInputName, defaultColor) {
+    const colorInput = document.querySelector(`input[name="${colorInputName}"]`);
+    const hexInputName = colorInputName + '_hex';
+    const hexInput = document.querySelector(`input[name="${hexInputName}"]`);
+
+    if (colorInput) {
+        colorInput.value = defaultColor;
+    }
+    if (hexInput) {
+        hexInput.value = defaultColor;
+    }
+}
+
 // Funções para ajustar altura do banner
 function ajustarAltura(valor) {
     const input = document.getElementById('altura-input');
@@ -370,9 +535,9 @@ document.querySelector('form').addEventListener('submit', function(e) {
 function previewBanner(event) {
     const file = event.target.files[0];
     if (file) {
-        // Verificar tamanho (5MB)
-        if (file.size > 5 * 1024 * 1024) {
-            alert('A imagem deve ter no máximo 5MB');
+        // Verificar tamanho (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('A imagem deve ter no máximo 10MB');
             event.target.value = '';
             return;
         }
@@ -401,9 +566,9 @@ function previewBanner(event) {
 function previewHeroImage(event) {
     const file = event.target.files[0];
     if (file) {
-        // Verificar tamanho (3MB)
-        if (file.size > 3 * 1024 * 1024) {
-            alert('A imagem deve ter no máximo 3MB');
+        // Verificar tamanho (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('A imagem deve ter no máximo 10MB');
             event.target.value = '';
             return;
         }

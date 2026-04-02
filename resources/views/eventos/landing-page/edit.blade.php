@@ -123,7 +123,6 @@
                     @endif
                 </div>
             </div>
-        </form>
 
         <!-- Blocos de Conteúdo -->
         <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
@@ -407,6 +406,46 @@
                 </a>
             </div>
             @endif
+        </div>
+
+        <!-- WhatsApp de Contato -->
+        <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+            <div class="p-6 border-b">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fab fa-whatsapp text-green-500 mr-2"></i>WhatsApp de Contato
+                </h2>
+                <p class="text-sm text-gray-600 mt-1">Configure o número do WhatsApp que aparecerá na landing page</p>
+            </div>
+            <div class="p-6">
+                <div class="max-w-xl">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Número do WhatsApp
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <span class="text-gray-600 px-4 py-3 bg-gray-100 rounded-l-lg border border-r-0 border-gray-300 text-sm font-medium">+55</span>
+                        <input type="text"
+                               name="whatsapp_contato"
+                               value="{{ $evento->whatsapp_oficial ?? '' }}"
+                               form="form-landing-page"
+                               class="flex-1 px-4 py-3 border border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                               placeholder="67999999999"
+                               pattern="[0-9]{10,11}"
+                               title="Digite apenas números (DDD + número). Ex: 67999999999"
+                               maxlength="11"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                    </div>
+                    <p class="text-xs text-gray-500 mt-2">
+                        <i class="fas fa-info-circle mr-1"></i>
+                        Digite apenas números com DDD. Ex: <strong>67999999999</strong>
+                    </p>
+                    <div class="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
+                        <p class="text-xs text-green-800">
+                            <i class="fab fa-whatsapp mr-1"></i>
+                            O botão flutuante do WhatsApp na landing page abrirá conversa direta com este número usando <strong>wa.me</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Botões de Ação -->

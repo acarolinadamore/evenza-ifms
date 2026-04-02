@@ -15,21 +15,29 @@ class EventosController extends Controller
 
         // SuperAdmin vê todos os eventos de todas as organizações
         if ($user && $user->isSuperAdmin()) {
-            $eventos = Evento::orderBy('data_evento', 'desc')->get();
+            $eventos = Evento::orderByRaw("CASE WHEN data_evento >= CURRENT_DATE THEN 0 ELSE 1 END")
+                ->orderBy('data_evento', 'asc')
+                ->get();
         }
         // Admin vê apenas eventos da sua organização
         elseif ($user && $user->isAdmin()) {
             $eventos = Evento::where('organizacao_id', $user->organizacao_id)
-                ->orderBy('data_evento', 'desc')->get();
+                ->orderByRaw("CASE WHEN data_evento >= CURRENT_DATE THEN 0 ELSE 1 END")
+                ->orderBy('data_evento', 'asc')
+                ->get();
         }
         // Organizador vê eventos associados a ele da sua organização
         elseif ($user && $user->role === 'organizador') {
             $eventos = $user->eventos()
                 ->where('organizacao_id', $user->organizacao_id)
-                ->orderBy('data_evento', 'desc')->get();
+                ->orderByRaw("CASE WHEN data_evento >= CURRENT_DATE THEN 0 ELSE 1 END")
+                ->orderBy('data_evento', 'asc')
+                ->get();
             if ($eventos->isEmpty()) {
                 $eventos = Evento::where('organizacao_id', $user->organizacao_id)
-                    ->orderBy('data_evento', 'desc')->get();
+                    ->orderByRaw("CASE WHEN data_evento >= CURRENT_DATE THEN 0 ELSE 1 END")
+                    ->orderBy('data_evento', 'asc')
+                    ->get();
             }
         } else {
             $eventos = collect();
